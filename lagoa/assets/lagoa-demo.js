@@ -36,8 +36,9 @@
     } catch (e) { return { items: [], note: '' }; }
   }
   function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* navigation privée : le panier vit le temps de la page */ } }
-  let cart = load();
+  // keyOf AVANT load() : sinon load() échoue en silence et le panier gardé se vide à chaque nouvelle page
   const keyOf = (id, props) => `${id}:${props && props._offer ? 'offer' : ''}`;
+  let cart = load();
   function add(id, qty, props) {
     const v = byId.get(String(id));
     if (!v) throw new Error(T.error);
