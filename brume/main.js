@@ -161,7 +161,14 @@ const SHIP = { std: 0, exp: 9.9 };
 const EDITION = { total: 1000, left: 652 };
 const NUM = String(EDITION.total - EDITION.left).padStart(4, '0'); // le prochain flacon de l'édition
 const STATE = { name: 'Sarah', style: 'script', size: 0, ship: 'std' };
-let CART = (() => { try { const c = JSON.parse(store.get('brume-cart') || '[]'); return Array.isArray(c) ? c.filter((l) => l && SIZES[l.size] && l.qty > 0).slice(0, 10) : []; } catch (e) { return []; } })();
+// le panier relu dans le navigateur n'est jamais cru tel quel (comme LAGOA) : taille 0 ou 1, quantité entière de 1 à 5,
+// prénom nettoyé comme dans le champ (lettres, espaces, apostrophes, tirets ; 12 au plus), style connu seulement
+const okLine = (l) => (l && typeof l === 'object' && (l.size === 0 || l.size === 1) ? {
+  name: typeof l.name === 'string' ? l.name.replace(/[^\p{L}\s'’-]/gu, '').slice(0, 12) : '',
+  style: l.style === 'caps' ? 'caps' : 'script', size: l.size,
+  qty: Math.min(5, Math.max(1, parseInt(l.qty, 10) || 1)),
+} : null);
+let CART = (() => { try { const c = JSON.parse(store.get('brume-cart') || '[]'); return Array.isArray(c) ? c.slice(0, 10).map(okLine).filter(Boolean) : []; } catch (e) { return []; } })();
 const saveCart = () => store.set('brume-cart', JSON.stringify(CART));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
