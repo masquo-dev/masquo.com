@@ -340,7 +340,14 @@ function renderCart() {
   b.textContent = String(n); b.hidden = !n;
   drawShowcase();
 }
+// le décor du panier (390 Ko) ne bloque pas l'ouverture de la page : chargé 3 s après, ou à la 1re ouverture du panier
+function loadCartBg() {
+  const bg = document.querySelector('.cart__bg');
+  if (bg && bg.dataset.src) { bg.src = bg.dataset.src; delete bg.dataset.src; }
+}
+window.addEventListener('load', () => setTimeout(loadCartBg, 3000));
 function openCart(fromBuy) {
+  loadCartBg();
   lastFocus = document.activeElement;
   renderCart();
   cartEl.classList.add('is-on'); cartEl.setAttribute('aria-hidden', 'false');

@@ -415,3 +415,30 @@ button, input, textarea { font: inherit; color: inherit; }
   .petals { display: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- téléphone : fluidité. Sur iPhone, un flou d'arrière-plan posé sur une scène qui bouge est recalculé à
+   chaque image, et une animation de « background-position » redessine la zone à chaque image : on les remplace par
+   des fonds plus opaques et des mouvements faits par la carte graphique (transform / opacity seulement). ---------- */
+@media (max-width: 900px) {
+  .card, .lang, .bag, .nav.is-solid, .sticky, .cart__veil { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav.is-solid { background: rgba(255, 238, 247, 0.97); }
+  .lang, .bag { background: rgba(255, 255, 255, 0.34); }
+  .cart__veil { background: rgba(70, 8, 55, 0.42); }
+  .fall { background: none; animation: none; filter: none; overflow: hidden; }
+  .fall::before { content: ""; position: absolute; left: 0; right: 0; top: -52px; bottom: 0;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0) 0 9px, rgba(235, 255, 252, 0.85) 12px, rgba(255, 255, 255, 0) 17px, rgba(255, 255, 255, 0) 26px);
+    animation: flowt 0.9s linear infinite; will-change: transform; }
+  .caustic { filter: none; animation-name: shimmerlite; }
+  .bottle__sweep { animation: none; opacity: 0; }
+  .buy { overflow: hidden; }
+  .buy i { background-size: 100% 100%; animation: buyshinet 4.5s ease-in-out infinite; }
+  .dot { animation: none; }
+}
+@keyframes flowt { to { transform: translateY(52px); } }
+@keyframes shimmerlite { 50% { opacity: 0.85; } }
+@keyframes buyshinet { 0%, 60% { transform: translateX(-75%); } 90%, 100% { transform: translateX(75%); } }
+/* bouton « fermer » : une croix dessinée, toujours au centre du rond (le signe « × » d'une police se décale sur iPhone) */
+.cart__x { display: grid; place-items: center; padding: 0; }
+.cart__x svg { width: 18px; height: 18px; display: block; }
+.bag { padding: 0; }
+.bag svg { display: block; }

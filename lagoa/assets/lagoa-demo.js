@@ -217,6 +217,14 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const b = document.getElementById('DemoDone'); if (b) b.classList.remove('is-on'); } });
 
   /* ---------- les montures du haut de page : adresses complètes (une variable CSS se lit depuis theme.css) ---------- */
+  // téléphone : montures et masques en 1 200 px (assez pour un écran x3), 5 fois plus légers que les 2 400 px
+  if (Math.min(screen.width, innerWidth) < 760) {
+    const small = (u) => (u || '').replace('-w2400.', '-w1200.');
+    document.querySelectorAll('[data-mask]').forEach((el) => { el.dataset.mask = small(el.dataset.mask); });
+    document.querySelectorAll('[data-frame]').forEach((el) => { el.dataset.frame = small(el.dataset.frame); });
+    document.querySelectorAll('.lens__frame').forEach((im) => { const s0 = im.getAttribute('src'); if (/-w2400\./.test(s0)) im.setAttribute('src', small(s0)); });
+    document.querySelectorAll('[style*="lens-mask"]').forEach((el) => { el.setAttribute('style', el.getAttribute('style').replace(/-w2400\./g, '-w1200.')); });
+  }
   document.querySelectorAll('[data-mask]').forEach((el) => { el.dataset.mask = new URL(el.dataset.mask, location.href).href; });
   document.querySelectorAll('[data-frame]').forEach((el) => { el.dataset.frame = new URL(el.dataset.frame, location.href).href; });
 

@@ -324,6 +324,16 @@
     document.querySelectorAll('#pform input[name="need"]').forEach((i) => { i.checked = i.value === a.dataset.need; });
   }));
 
+  // « Contact » sur téléphone : le formulaire est SOUS le texte d'introduction, on va donc droit au formulaire
+  const stacked = window.matchMedia('(max-width: 900px)');
+  document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => {
+    const pform = document.getElementById('pform');
+    if (!pform || !stacked.matches) return;
+    e.preventDefault();
+    pform.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#contact');
+  }));
+
   /* ------------------------------------------------------------------ motion design */
   // (uniquement transform et opacity ; tout s'arrête si le visiteur a demandé moins d'animations)
   const fine = window.matchMedia('(pointer: fine)').matches;
@@ -411,6 +421,7 @@
     let tp = 0; let cp = -1;
     let tx = 0; let ty = 0; let cx = 0; let cy = 0;
     let sx = 0; let sy = 0; let csx = 0; let csy = 0;
+    let tf = 0; let cf = 0;
     let raf = 0;
     const frame = () => {
       raf = 0;
@@ -418,9 +429,15 @@
       csx += (sx - csx) * 0.12; csy += (sy - csy) * 0.12;
       const p = Math.abs(tp - cp) < 0.001 ? cp : cp + (tp - cp) * (cp < 0 ? 1 : 0.25);
       if (p !== cp) { cp = p; if (hero) hero.style.setProperty('--p', p.toFixed(3)); }
-      if (deck) deck.style.transform = `translate3d(0, ${(-cp * 120).toFixed(1)}px, 0) rotateX(${(-cy * 7).toFixed(2)}deg) rotateY(${(cx * 10).toFixed(2)}deg)`;
+      if (deck && !stacked.matches) deck.style.transform = `translate3d(0, ${(-cp * 120).toFixed(1)}px, 0) rotateX(${(-cy * 7).toFixed(2)}deg) rotateY(${(cx * 10).toFixed(2)}deg)`;
+      // téléphone / tablette : les 3 projets sont SOUS le texte ; ils s'ouvrent en éventail quand on descend vers eux
+      if (deck && stacked.matches) {
+        cf += (tf - cf) * 0.16;
+        deck.style.setProperty('--fan', cf.toFixed(3));
+        deck.style.transform = `perspective(900px) rotateX(${((1 - cf) * 16).toFixed(2)}deg)`;
+      }
       if (fine) { spot.style.setProperty('--sx', `${csx.toFixed(1)}px`); spot.style.setProperty('--sy', `${csy.toFixed(1)}px`); }
-      const moving = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 || Math.abs(sx - csx) + Math.abs(sy - csy) > 0.5 || Math.abs(tp - cp) > 0.001;
+      const moving = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 || Math.abs(sx - csx) + Math.abs(sy - csy) > 0.5 || Math.abs(tp - cp) > 0.001 || Math.abs(tf - cf) > 0.002;
       if (moving) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -428,6 +445,12 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progress.style.transform = `scaleX(${(window.scrollY / max).toFixed(4)})`;
       tp = hero ? Math.min(1, Math.max(0, window.scrollY / Math.max(1, hero.offsetHeight))) : 0;
+      if (deck && stacked.matches) {
+        // 0 = les cartes arrivent en bas de l'écran (serrées), 1 = au milieu de l'écran (bien ouvertes)
+        const r = deck.getBoundingClientRect();
+        const vh = window.innerHeight;
+        tf = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh * 0.55)));
+      }
       kick();
     };
     window.addEventListener('scroll', onScrollMotion, { passive: true });

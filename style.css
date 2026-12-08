@@ -341,7 +341,19 @@ legend.pf__l { margin-bottom: 10px; }
   .about { grid-template-columns: 1fr; }
   .faq { grid-template-columns: 1fr; gap: 30px; }
   .contact__in { grid-template-columns: 1fr; gap: 40px; }
+
+  /* les 3 projets sous le texte : on les voit TOUS, ils s'ouvrent en éventail quand on descend (--fan donné par script.js) */
+  .deck { perspective: 900px; }
+  .card { width: 64%; }
+  .c1, .js .hero.is-in .c1 { --tx: calc(-8% - 27% * var(--fan, 1)); --ty: calc(-6% - 26% * var(--fan, 1)); --r: calc(-2deg - 8deg * var(--fan, 1)); }
+  .c2, .js .hero.is-in .c2 { --tx: calc(8% + 27% * var(--fan, 1)); --ty: calc(-2% - 14% * var(--fan, 1)); --r: calc(2deg + 7deg * var(--fan, 1)); }
+  .c3, .js .hero.is-in .c3 { --tx: 0%; --ty: calc(8% + 26% * var(--fan, 1)); --r: calc(-1deg * var(--fan, 1)); }
+  .js .hero.is-in.is-done .card { transition: none; animation: cardfloat 6s ease-in-out infinite; }
+  .js .hero.is-in.is-done .c2 { animation-duration: 7s; animation-delay: -2s; }
+  .js .hero.is-in.is-done .c3 { animation-duration: 6.5s; animation-delay: -4s; }
+  .card__cap { font-size: 11px; padding: 4px 9px; left: 7px; bottom: 7px; }
 }
+@keyframes cardfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 
 /* ---------- téléphones ---------- */
 @media (max-width: 600px) {
@@ -354,8 +366,8 @@ legend.pf__l { margin-bottom: 10px; }
   .lead { font-size: 17px; }
   .btns .pill { flex: 1 1 100%; }
   .facts { display: grid; gap: 6px; }
-  .deck { height: 260px; }
-  .card { width: 82%; }
+  .deck { height: 330px; margin-top: 24px; }
+  .card { width: 66%; }
   .tools { padding-left: 16px; gap: 0; }
   .tools__t { display: none; }
   .sec, .work { padding: 76px 0; }

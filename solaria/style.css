@@ -294,3 +294,43 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .film { transition: none; transform: none; }
   .ln > span, .beat.is-on .ln > span, .card, .beat.is-on .card { transition: none; }
 }
+
+/* ---------- téléphone tenu droit : la vidéo occupe le HAUT de l'écran, nette (version -p, pleine définition),
+   et le texte passe dessous. Seul l'accueil (vidéo déjà verticale) reste en plein écran. ---------- */
+@media (max-width: 759px) and (orientation: portrait) {
+  .fw:not([data-film="hero"]) .film { height: min(60svh, 116vw); bottom: auto; }
+  .fw:not([data-film="hero"])::after { content: ""; position: absolute; left: 0; right: 0; top: calc(min(60svh, 116vw) - 130px); height: 131px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 92%); pointer-events: none; }
+  .fw:not([data-film="hero"]) .fi::after { content: ""; position: absolute; inset: 0; top: min(60svh, 116vw); background: #000; }
+  .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgba(18, 14, 10, 0.94), rgba(8, 6, 5, 0.94)); }
+}
+/* le bouton « Suivant : … » reste sur une ligne */
+.next { white-space: nowrap; }
+/* téléphone tenu droit, étape « Villa » : encadré resserré (titre sur une ligne, 4 chiffres sur une rangée)
+   pour laisser au-dessus la place au plan de la villa (avant, le plan était caché derrière l'encadré) */
+@media (max-width: 759px) and (orientation: portrait) {
+  .beat[data-step="villa"] .card { padding: 16px 18px 18px; }
+  .beat[data-step="villa"] .eyebrow { display: none; }
+  .beat[data-step="villa"] .h2 { font-size: 28px; }
+  .beat[data-step="villa"] .h2 > .ln { display: inline-block; vertical-align: baseline; margin-right: 0.28em; }
+  .beat[data-step="villa"] .specs { margin-top: 10px; }
+  .beat[data-step="villa"] .specs > span { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; }
+  .beat[data-step="villa"] .specs .sp { grid-template-rows: 1fr auto; gap: 3px; padding-top: 6px; }
+  .beat[data-step="villa"] .specs .sp small { font-size: 9px; letter-spacing: 0.1em; line-height: 1.25; }
+  .beat[data-step="villa"] .specs .sp b { font-size: 16px; white-space: nowrap; }
+  .beat[data-step="villa"] .floors.ln { margin: 12px 0 0; }
+  .beat[data-step="villa"] .floors button { height: 30px; padding: 0 13px; font-size: 11px; }
+  .beat[data-step="villa"] .price { margin-top: 10px; }
+  .beat[data-step="villa"] .price b { font-size: 24px; }
+  .beat[data-step="villa"] .cta { margin-top: 12px; }
+  .beat[data-step="villa"] .cta > span { flex-wrap: nowrap; gap: 8px; }
+  .beat[data-step="villa"] .cta .btn { flex: 1 1 auto; height: 42px; padding: 0 12px; font-size: 11px; }
+}
+/* téléphone tenu droit : les boutons d'étage et « Agrandir » forment une barre centrée SOUS le dessin
+   (avant, la barre cachait la piscine), et ne sont plus répétés dans l'encadré */
+@media (max-width: 759px) and (orientation: portrait) {
+  .beat[data-step="villa"] .floors { display: none; }
+  .plan__bar { left: 50%; right: auto; bottom: -46px; transform: translateX(-50%); white-space: nowrap; }
+  .plan__bar button[data-floor] { display: block; }
+  .plan__bar button { padding: 0 12px; }
+}

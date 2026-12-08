@@ -5,12 +5,16 @@
   plaster, brass). One wheel notch / swipe / key = one step, each step shown complete.
   Step changes: a soft cross-fade with a slight zoom.
 */
-import * as THREE from 'three';
-import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+// three.js (1,3 Mo) n'est téléchargé qu'au moment de préparer les matériaux (étape 2 et +), pas à l'ouverture
+let THREE, RGBELoader, EffectComposer, RenderPass, UnrealBloomPass, OutputPass;
+async function loadThree() {
+  if (THREE) return;
+  const m = await Promise.all([import('three'), import('three/addons/loaders/RGBELoader.js'),
+    import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+  THREE = m[0]; RGBELoader = m[1].RGBELoader; EffectComposer = m[2].EffectComposer; RenderPass = m[3].RenderPass;
+  UnrealBloomPass = m[4].UnrealBloomPass; OutputPass = m[5].OutputPass;
+}
 import { TYPES, stats, planSvg, NAMES } from './plans.js?v=2611h';
 
 const Q = new URLSearchParams(location.search);
@@ -20,7 +24,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const NB = ' ';
-const VER = '2611h'; // change it (and in index.html) when the films or code change
+const VER = '2612b'; // change it (and in index.html) when the films or code change
 
 /* ---------------- texts ---------------- */
 const T = {
@@ -51,7 +55,7 @@ const T = {
     'st.free': 'available', 'st.hold': 'reserved', 'st.sold': 'sold',
     'badge.free': 'Available', 'badge.hold': 'Reserved', 'badge.sold': 'Sold', club: 'Club house & shared pool',
     'villa.book': 'Book a visit', 'villa.back': 'Back to the map', villa: 'Villa', beds: 'bedrooms',
-    'plan.zoom': 'Enlarge the plan', 'plan.close': 'Close',
+    'plan.zoom': 'Enlarge the plan', 'plan.zoomS': 'Enlarge', 'plan.close': 'Close',
     'sp.int': 'Living space', 'sp.plot': 'Plot', 'sp.pool': 'Infinity pool', 'sp.terr': 'Terraces',
     'p.living': 'Living room', 'p.dining': 'Dining', 'p.kitchen': 'Kitchen', 'p.suite': 'Guest suite', 'p.bath': 'Bath',
     'p.entry': 'Entrance', 'p.terrace': 'Terrace', 'p.pool': 'Infinity pool', 'p.floor': 'Ground floor', 'p.upper': 'Upper floor: master suite + {n} bedrooms',
@@ -97,7 +101,7 @@ const T = {
     'st.free': 'disponibles', 'st.hold': 'réservées', 'st.sold': 'vendues',
     'badge.free': 'Disponible', 'badge.hold': 'Réservée', 'badge.sold': 'Vendue', club: 'Club house et piscine commune',
     'villa.book': 'Réserver une visite', 'villa.back': 'Retour au plan', villa: 'Villa', beds: 'chambres',
-    'plan.zoom': 'Agrandir le plan', 'plan.close': 'Fermer',
+    'plan.zoom': 'Agrandir le plan', 'plan.zoomS': 'Agrandir', 'plan.close': 'Fermer',
     'sp.int': 'Surface habitable', 'sp.plot': 'Terrain', 'sp.pool': 'Piscine à débordement', 'sp.terr': 'Terrasses',
     'p.living': 'Salon', 'p.dining': 'Salle à manger', 'p.kitchen': 'Cuisine', 'p.suite': 'Suite invités', 'p.bath': 'Bain',
     'p.entry': 'Entrée', 'p.terrace': 'Terrasse', 'p.pool': 'Piscine à débordement', 'p.floor': 'Rez-de-chaussée', 'p.upper': 'Étage : suite parentale + {n} chambres',
@@ -162,7 +166,7 @@ const films = $$('.film');
 // done by the graphics card
 films.forEach((v) => {
   const fw = document.createElement('div'), fi = document.createElement('div');
-  fw.className = 'fw'; fi.className = 'fi';
+  fw.className = 'fw'; fi.className = 'fi'; fw.dataset.film = v.dataset.film;
   v.replaceWith(fw); fi.appendChild(v); fw.appendChild(fi);
   v.fw = fw; v.fi = fi;
 });
@@ -172,6 +176,14 @@ const portrait = () => innerHeight > innerWidth;
 function ensureSrc(v) {
   if (v.dataset.loaded) return;
   const small = innerWidth < 760 || portrait();
+  const phone = innerWidth < 760 && portrait();
+  if (phone && v.dataset.srcP) { // téléphone : centre de la vidéo en pleine définition, net sur un écran x3
+    v.poster = v.dataset.posterP;
+    v.src = `${v.dataset.srcP}?v=${VER}`;
+    v.dataset.loaded = '1';
+    return;
+  }
+  if (v.dataset.poster) v.poster = v.dataset.poster; // l'affiche ne se charge qu'au moment où la vidéo se prépare
   if (portrait() && v.dataset.posterM) v.poster = v.dataset.posterM;
   v.src = `${small && v.dataset.srcM ? v.dataset.srcM : v.dataset.src}?v=${VER}`; // version: never an old cached film
   v.dataset.loaded = '1';
@@ -420,19 +432,26 @@ function showTip(v, el) {
 
 /* ---------------- architect's plan (drawn live) ---------------- */
 // the plan takes the largest free area of the screen: beside the villa card (computer) or above it (phone)
+const PHONE_UP = window.matchMedia('(max-width: 759px) and (orientation: portrait)');
+const zoomLabel = () => T[LANG][PLAN_FULL ? 'plan.close' : (PHONE_UP.matches ? 'plan.zoomS' : 'plan.zoom')];
 function layoutPlan() {
   fitCaps();
   const svg = $('#planSvg svg');
   if (!svg) return;
   const vb = svg.viewBox.baseVal, ratio = vb.width / vb.height;
   const W = innerWidth, H = innerHeight, m = 14;
-  const card = $('.beat[data-step="villa"] .card').getBoundingClientRect();
+  const cardEl = $('.beat[data-step="villa"] .card'), card = cardEl.getBoundingClientRect();
+  // the card may still be sliding in (translateY 18 px): measure where it will stop
+  let slide = 0;
+  try { slide = new DOMMatrixReadOnly(getComputedStyle(cardEl).transform).m42 || 0; } catch (e) { slide = 0; }
+  const cardTop = card.top - slide;
+  const barRoom = PHONE_UP.matches ? 46 : 0; // phone: the bar sits under the drawing
   const top = Math.max($('.nav__logo').getBoundingClientRect().bottom, $('.nav__right').getBoundingClientRect().bottom) + 8;
   const dots = $('#dots').getBoundingClientRect();
   const right = dots.width ? W - dots.left + 10 : 0;
   const bottom = $('#next').getBoundingClientRect().top - 8;
   const zones = PLAN_FULL ? [[m, top, W - m, bottom - 46]]
-    : [[card.right + 28, top, W - right - m, bottom], [m, top, W - m, card.top - 10]];
+    : [[card.right + 28, top, W - right - m, bottom - barRoom], [m, top, W - m, cardTop - 10 - barRoom]];
   let best = null;
   zones.forEach((z) => {
     const w = z[2] - z[0], h = z[3] - z[1];
@@ -450,7 +469,7 @@ function setPlanFull(on) {
   if (on === PLAN_FULL) return;
   PLAN_FULL = on;
   document.body.classList.toggle('plan-full', on);
-  $('#planZoom').textContent = T[LANG][on ? 'plan.close' : 'plan.zoom'];
+  $('#planZoom').textContent = zoomLabel();
   $('#planZoom').setAttribute('aria-expanded', String(on));
   if ($('#planSvg svg')) layoutPlan();
 }
@@ -460,7 +479,7 @@ function drawPlan() {
   const v = VILLAS[SEL], N = NAMES[LANG];
   const plan = $('#plan');
   $$('#planTabs button, #planBar [data-floor]').forEach((b) => { const k = +b.dataset.floor; b.textContent = N.floors[k]; b.setAttribute('aria-pressed', String(k === PLAN_FLOOR)); });
-  $('#planZoom').textContent = T[LANG][PLAN_FULL ? 'plan.close' : 'plan.zoom'];
+  $('#planZoom').textContent = zoomLabel();
   plan.classList.remove('is-drawn');
   $('#planSvg').innerHTML = planSvg(TYPES[v.beds], PLAN_FLOOR, LANG);
   layoutPlan();
@@ -500,6 +519,8 @@ const Mats = {
 let renderer, scene, camera, composer;
 async function buildMats() {
   await calm(); // jamais pendant un fondu : la création du rendu 3D bloque la page un instant
+  await loadThree();
+  await calm();
   const canvas = LAYERS.mats;
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, COARSE ? 1.5 : 1.6));
@@ -596,13 +617,14 @@ function buildMatLabels() {
   const D = T[LANG];
   $('#matLabels').innerHTML = Mats.labels.map(([k]) => `<div class="mat"><b>${D[k][0]}</b>${D[k][1]}</div>`).join('');
 }
-const pv = new THREE.Vector3();
+let pv = null; // créé après le chargement de three.js
 function renderMats(now, dt) {
   const a = -0.55 + Math.sin(now * 0.12) * 0.28;
   const dist = portrait() ? 9.5 : 7.6;
   camera.position.set(Math.sin(a) * dist + (portrait() ? 0 : -1.2), portrait() ? 4.2 : 3.1, Math.cos(a) * dist);
   camera.lookAt(portrait() ? 0 : -0.9, portrait() ? 1.4 : 0.9, -0.3);
   composer.render(dt);
+  if (!pv) pv = new THREE.Vector3();
   $$('.mat', $('#matLabels')).forEach((el, k) => {
     pv.set(...Mats.labels[k][1]).project(camera);
     el.style.transform = `translate(${((pv.x * 0.5 + 0.5) * innerWidth).toFixed(1)}px, ${((-pv.y * 0.5 + 0.5) * innerHeight).toFixed(1)}px) translate(-10%, -50%)`;

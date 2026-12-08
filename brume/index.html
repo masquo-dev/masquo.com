@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="fonts/polices.css">
 <link rel="preload" as="image" href="media/web/prisme-scene.jpg?v=2">
 <link rel="preload" as="image" href="media/web/prisme-flacon.webp?v=2">
-<link rel="stylesheet" href="style.css?v=21">
-<script src="main.js?v=20261205s" defer></script>
+<link rel="stylesheet" href="style.css?v=22">
+<script src="main.js?v=20261208a" defer></script>
 <script src="/m.js?v=2" defer></script>
 </head>
 <body>
@@ -253,12 +253,12 @@
   <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" id="cartPanel">
     <header class="cart__head">
       <h2 id="cartTitle" data-t="cart.title">Your prism awaits.</h2>
-      <button type="button" class="cart__x" id="cartClose" data-t-aria="cart.close" aria-label="Close">×</button>
+      <button type="button" class="cart__x" id="cartClose" data-t-aria="cart.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </header>
     <div class="cart__body" id="cartBody">
       <div class="cart__show" id="cartShow">
         <div class="cart__scene">
-          <img class="cart__bg" src="media/web/prisme-full.jpg?v=1" alt="">
+          <img class="cart__bg" src="data:," data-src="media/web/prisme-full.jpg?v=1" alt="">
           <div class="cart__bottle"><img id="cartBottleImg" src="media/web/prisme-flacon.webp?v=2" alt="">
             <svg viewBox="0 0 603 643" preserveAspectRatio="none" aria-hidden="true"><text class="c-name" id="cName" x="304" y="331" fill="rgba(110,10,60,.4)"></text><text class="c-name" id="cName2" x="303" y="330" fill="#fff8f2" stroke="rgba(255,226,170,.9)" stroke-width=".7"></text><text class="e-num" id="cNum" x="303" y="372" fill="rgba(255,246,236,.92)"></text></svg>
           </div>
@@ -296,7 +296,7 @@
 <!-- pages légales -->
 <dialog class="legal" id="legal" aria-labelledby="legalTitle">
   <div class="legal__in">
-    <button type="button" class="cart__x" id="legalClose" data-t-aria="cart.close" aria-label="Close">×</button>
+    <button type="button" class="cart__x" id="legalClose" data-t-aria="cart.close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <p class="legal__demo" data-t="legal.demo">Sample document: demo shop, fictional company.</p>
     <h2 id="legalTitle"></h2>
     <div id="legalBody"></div>
