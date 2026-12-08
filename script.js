@@ -324,13 +324,19 @@
     document.querySelectorAll('#pform input[name="need"]').forEach((i) => { i.checked = i.value === a.dataset.need; });
   }));
 
-  // « Contact » sur téléphone : le formulaire est SOUS le texte d'introduction, on va donc droit au formulaire
+  // « Contact » sur téléphone : le formulaire est SOUS le texte d'introduction, on va donc droit au formulaire.
+  // Saut DIRECT (pas de défilement doux) : glisser sur des milliers de pixels laissait l'écran noir un instant sur
+  // téléphone (le navigateur n'avait pas le temps de dessiner tout ce qui défilait). Le formulaire apparaît ensuite en fondu.
   const stacked = window.matchMedia('(max-width: 900px)');
   document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => {
     const pform = document.getElementById('pform');
     if (!pform || !stacked.matches) return;
     e.preventDefault();
-    pform.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    const html = document.documentElement;
+    html.style.scrollBehavior = 'auto';
+    pform.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => { html.style.scrollBehavior = ''; });
+    if (!reduced) { pform.classList.remove('is-arrive'); void pform.offsetWidth; pform.classList.add('is-arrive'); }
     if (history.replaceState) history.replaceState(null, '', '#contact');
   }));
 
