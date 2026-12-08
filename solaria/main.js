@@ -24,13 +24,13 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const NB = ' ';
-const VER = '2612c'; // change it (and in index.html) when the films or code change
+const VER = '2612e'; // change it (and in index.html) when the films or code change
 
 /* ---------------- texts ---------------- */
 const T = {
   en: {
     title: 'Solaria · Twelve villas facing the sunset', lang: 'Language',
-    'nav.sub': 'Villas · Fictional program', 'nav.book': 'Book a visit',
+    'nav.sub': 'Villas · Fictional program', 'nav.book': '<span class="nb-l">Book a visit</span><span class="nb-s">Visit</span>',
     'hero.eyebrow': 'New program · Delivery 2028', 'hero.l1': 'Twelve villas', 'hero.l2': '<em>facing the sunset.</em>',
     'hero.f1': '12 villas', 'hero.f3': 'Infinity pool each', 'hero.choose': 'Choose my villa', 'hero.discover': 'Discover the estate',
     from: 'from', 'place.eyebrow': '01 · The site', 'place.l1': 'On a hillside', 'place.l2': '<em>above the sea.</em>',
@@ -76,7 +76,7 @@ const T = {
   },
   fr: {
     title: 'Solaria · Douze villas face au coucher du soleil', lang: 'Langue',
-    'nav.sub': 'Villas · Programme fictif', 'nav.book': 'Réserver une visite',
+    'nav.sub': 'Villas · Programme fictif', 'nav.book': '<span class="nb-l">Réserver une visite</span><span class="nb-s">Visiter</span>',
     'hero.eyebrow': 'Programme neuf · Livraison 2028', 'hero.l1': 'Douze villas', 'hero.l2': '<em>face au coucher du soleil.</em>',
     'hero.f1': '12 villas', 'hero.f3': 'Piscine à débordement', 'hero.choose': 'Choisir ma villa', 'hero.discover': 'Découvrir le domaine',
     from: 'dès', 'place.eyebrow': '01 · Le site', 'place.l1': 'À flanc de colline,', 'place.l2': '<em>au-dessus de la mer.</em>',

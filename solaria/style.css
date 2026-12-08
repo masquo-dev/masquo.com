@@ -367,3 +367,27 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .beat[data-step="inside"] .taphint, .beat[data-step="evening"] .taphint { display: block; margin: 0; font-size: 11px; letter-spacing: 0.04em;
     color: rgba(246, 241, 232, 0.72); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
 }
+/* « Le site » et « Architecture » sur téléphone tenu droit : même plein écran que la visite et le soir,
+   le titre et le texte posés sur l'image en bas, sans cadre */
+@media (max-width: 759px) and (orientation: portrait) {
+  .fw[data-film="place"] .film, .fw[data-film="architecture"] .film { height: 100%; bottom: 0; }
+  .fw[data-film="place"] .fi::after, .fw[data-film="architecture"] .fi::after { display: none; }
+  .fw[data-film="place"]::after, .fw[data-film="architecture"]::after { top: auto; bottom: 0; height: 58%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.85)); }
+  .fw[data-film="place"] .fi::before, .fw[data-film="architecture"] .fi::before { content: ""; position: absolute; z-index: 1;
+    left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); pointer-events: none; }
+  .beat[data-step="place"] .card, .beat[data-step="architecture"] .card { background: none; box-shadow: none; padding: 0 6px; }
+  .beat[data-step="place"] .eyebrow, .beat[data-step="architecture"] .eyebrow { margin-bottom: 8px; font-size: 10px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="place"] .h2, .beat[data-step="architecture"] .h2 { font-size: 31px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
+  .beat[data-step="place"] .lead, .beat[data-step="architecture"] .lead { margin-top: 10px; font-size: 14px; line-height: 1.5; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="place"] .facts { margin-top: 12px; }
+  .beat[data-step="place"] .facts > span { gap: 6px; }
+  .beat[data-step="place"] .facts b { padding: 7px 11px; font-size: 12px; background: rgba(0, 0, 0, 0.5); }
+}
+
+/* petits téléphones (320 à 380 px) : le bouton du haut dit « Visiter » (sinon « Réserver une visite » sortait de l'écran) */
+.nb-s { display: none; }
+@media (max-width: 380px) {
+  .nav .nb-l { display: none; }
+  .nav .nb-s { display: inline; }
+}
