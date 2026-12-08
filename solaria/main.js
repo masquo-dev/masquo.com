@@ -24,7 +24,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const NB = ' ';
-const VER = '2612b'; // change it (and in index.html) when the films or code change
+const VER = '2612c'; // change it (and in index.html) when the films or code change
 
 /* ---------------- texts ---------------- */
 const T = {
@@ -55,7 +55,7 @@ const T = {
     'st.free': 'available', 'st.hold': 'reserved', 'st.sold': 'sold',
     'badge.free': 'Available', 'badge.hold': 'Reserved', 'badge.sold': 'Sold', club: 'Club house & shared pool',
     'villa.book': 'Book a visit', 'villa.back': 'Back to the map', villa: 'Villa', beds: 'bedrooms',
-    'plan.zoom': 'Enlarge the plan', 'plan.zoomS': 'Enlarge', 'plan.close': 'Close',
+    'plan.zoom': 'Enlarge the plan', 'plan.zoomS': 'Enlarge', 'plan.close': 'Close', 'chap.tap': 'Tap the picture to see the next one',
     'sp.int': 'Living space', 'sp.plot': 'Plot', 'sp.pool': 'Infinity pool', 'sp.terr': 'Terraces',
     'p.living': 'Living room', 'p.dining': 'Dining', 'p.kitchen': 'Kitchen', 'p.suite': 'Guest suite', 'p.bath': 'Bath',
     'p.entry': 'Entrance', 'p.terrace': 'Terrace', 'p.pool': 'Infinity pool', 'p.floor': 'Ground floor', 'p.upper': 'Upper floor: master suite + {n} bedrooms',
@@ -101,7 +101,7 @@ const T = {
     'st.free': 'disponibles', 'st.hold': 'réservées', 'st.sold': 'vendues',
     'badge.free': 'Disponible', 'badge.hold': 'Réservée', 'badge.sold': 'Vendue', club: 'Club house et piscine commune',
     'villa.book': 'Réserver une visite', 'villa.back': 'Retour au plan', villa: 'Villa', beds: 'chambres',
-    'plan.zoom': 'Agrandir le plan', 'plan.zoomS': 'Agrandir', 'plan.close': 'Fermer',
+    'plan.zoom': 'Agrandir le plan', 'plan.zoomS': 'Agrandir', 'plan.close': 'Fermer', 'chap.tap': 'Touchez l’image pour voir la suite',
     'sp.int': 'Surface habitable', 'sp.plot': 'Terrain', 'sp.pool': 'Piscine à débordement', 'sp.terr': 'Terrasses',
     'p.living': 'Salon', 'p.dining': 'Salle à manger', 'p.kitchen': 'Cuisine', 'p.suite': 'Suite invités', 'p.bath': 'Bain',
     'p.entry': 'Entrée', 'p.terrace': 'Terrasse', 'p.pool': 'Piscine à débordement', 'p.floor': 'Rez-de-chaussée', 'p.upper': 'Étage : suite parentale + {n} chambres',
@@ -307,14 +307,15 @@ Object.values(CHAPS).forEach((c) => {
   c.el = Object.fromEntries(['box', 'count', 'name', 'line', 'bar', 'chips'].map((k, j) => [k, $(`#${c.ids[j]}`)]));
   c.idx = -1;
 });
+function jumpChap(c, j) {
+  try { c.v.currentTime = c.list[j][1] + 0.3; } catch (e) { /* not loaded yet */ }
+  const p = c.v.play(); if (p && p.catch) p.catch(() => {});
+  updateChap(c, true);
+}
 function buildChap(c) {
   const D = T[LANG][c.key];
   c.el.chips.innerHTML = c.list.map(([k], j) => `<button type="button" data-chap="${j}">${D[k][2] || D[k][0]}</button>`).join('');
-  $$('button', c.el.chips).forEach((b) => b.addEventListener('click', () => {
-    try { c.v.currentTime = c.list[+b.dataset.chap][1] + 0.3; } catch (e) { /* not loaded yet */ }
-    const p = c.v.play(); if (p && p.catch) p.catch(() => {});
-    updateChap(c, true);
-  }));
+  $$('button', c.el.chips).forEach((b) => b.addEventListener('click', () => jumpChap(c, +b.dataset.chap)));
   updateChap(c, true);
 }
 function updateChap(c, force) {
@@ -693,6 +694,15 @@ function bindUI() {
     if (ty === null) return;
     const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX;
     ty = null;
+    // téléphone, visite et soir en plein écran (façon story) : toucher à droite = pièce suivante, à gauche = précédente
+    if (Math.abs(dy) < 12 && Math.abs(dx) < 12 && PHONE_UP.matches && !e.target.closest('a, button, input, label')) {
+      const c = STEPS[NAV.cur] && CHAPS[STEPS[NAV.cur].id];
+      if (c && c.idx >= 0) {
+        const n = c.list.length;
+        jumpChap(c, (c.idx + (e.changedTouches[0].clientX > innerWidth / 2 ? 1 : n - 1)) % n);
+      }
+      return;
+    }
     if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) && !e.target.closest('a, button')) go(NAV.cur + (dy > 0 ? 1 : -1));
   }, { passive: true });
   addEventListener('keydown', (e) => {

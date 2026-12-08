@@ -334,3 +334,36 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .plan__bar button[data-floor] { display: block; }
   .plan__bar button { padding: 0 12px; }
 }
+/* visite intérieure et soir sur téléphone tenu droit : la vidéo remplit TOUT l'écran (façon story Instagram),
+   le nom de la pièce est posé sur l'image en bas, les pièces deviennent des barres ; toucher l'image = pièce suivante.
+   Avant, l'encadré cachait plus de la moitié de la vidéo. */
+.taphint { display: none; }
+@media (max-width: 759px) and (orientation: portrait) {
+  /* seul le cadre de la vidéo en cours dessine son fondu noir (sinon les autres cadres recouvrent le plein écran) */
+  .fw:not(:has(.film.is-on))::after, .fw:not(:has(.film.is-on)) .fi::after { display: none; }
+  .fw[data-film="inside"] .film, .fw[data-film="evening"] .film { height: 100%; bottom: 0; }
+  .fw[data-film="inside"] .fi::after, .fw[data-film="evening"] .fi::after { display: none; }
+  .fw[data-film="inside"]::after, .fw[data-film="evening"]::after { top: auto; bottom: 0; height: 46%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.82)); }
+  .fw[data-film="inside"] .fi::before, .fw[data-film="evening"] .fi::before { content: ""; position: absolute; z-index: 1;
+    left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); pointer-events: none; }
+  .beat[data-step="inside"] .card, .beat[data-step="evening"] .card { background: none; box-shadow: none; padding: 0 6px; }
+  .beat[data-step="inside"] .h2, .beat[data-step="evening"] .h2 { display: none; }
+  .beat[data-step="inside"] .eyebrow, .beat[data-step="evening"] .eyebrow { margin-bottom: 6px; font-size: 10px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="inside"] .room.ln, .beat[data-step="evening"] .room.ln { margin-top: 0; }
+  .beat[data-step="inside"] .room__count, .beat[data-step="evening"] .room__count { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="inside"] .room__name, .beat[data-step="evening"] .room__name { font-size: 30px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
+  .beat[data-step="inside"] .room__line, .beat[data-step="evening"] .room__line { font-size: 14px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="inside"] .room__bar, .beat[data-step="evening"] .room__bar { display: none; }
+  .beat[data-step="inside"] .rooms.ln, .beat[data-step="evening"] .rooms.ln { margin-top: 6px; }
+  .beat[data-step="inside"] .rooms > span, .beat[data-step="evening"] .rooms > span { display: flex; flex-wrap: nowrap; gap: 5px; width: 100%; }
+  /* une barre par pièce ; la zone à toucher fait 28 px de haut, la barre visible 4 px */
+  .beat[data-step="inside"] .rooms button, .beat[data-step="evening"] .rooms button { position: relative; flex: 1; min-width: 0; height: 28px;
+    padding: 0; border: 0; border-radius: 0; background: none; font-size: 0; }
+  .beat[data-step="inside"] .rooms button::before, .beat[data-step="evening"] .rooms button::before { content: ""; position: absolute;
+    left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.38); }
+  .beat[data-step="inside"] .rooms button[aria-pressed="true"], .beat[data-step="evening"] .rooms button[aria-pressed="true"] { background: none; }
+  .beat[data-step="inside"] .rooms button[aria-pressed="true"]::before, .beat[data-step="evening"] .rooms button[aria-pressed="true"]::before { background: var(--gold); }
+  .beat[data-step="inside"] .taphint, .beat[data-step="evening"] .taphint { display: block; margin: 0; font-size: 11px; letter-spacing: 0.04em;
+    color: rgba(246, 241, 232, 0.72); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+}
