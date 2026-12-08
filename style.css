@@ -300,7 +300,8 @@ legend.pf__l { margin-bottom: 10px; }
 .lightbox.is-video { height: auto; aspect-ratio: 16 / 9; max-height: 92vh; }
 .lightbox.is-video.is-tall { width: auto; height: 92vh; aspect-ratio: 9 / 16; }
 .lightbox__hint { margin: 0; padding: 9px 16px; text-align: center; font-size: 14px; color: var(--mut); background: #12081f; }
-.lightbox__close { position: absolute; z-index: 2; top: 10px; right: 12px; width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 1; color: var(--night); background: var(--ink); }
+.lightbox__close { position: absolute; z-index: 2; top: 10px; right: 12px; width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0; color: var(--night); background: var(--ink); }
+.lightbox__close svg { display: block; width: 20px; height: 20px; }
 .lightbox.is-loading .lightbox__scroll::before { content: ""; position: absolute; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%;
   border: 3px solid rgba(251, 243, 255, .2); border-top-color: var(--gold); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
@@ -343,10 +344,10 @@ legend.pf__l { margin-bottom: 10px; }
   .contact__in { grid-template-columns: 1fr; gap: 40px; }
 
   /* les 3 projets sous le texte : on les voit TOUS, ils s'ouvrent en éventail quand on descend (--fan donné par script.js) */
-  .deck { perspective: 900px; }
-  .card { width: 64%; }
-  .c1, .js .hero.is-in .c1 { --tx: calc(-8% - 27% * var(--fan, 1)); --ty: calc(-6% - 26% * var(--fan, 1)); --r: calc(-2deg - 8deg * var(--fan, 1)); }
-  .c2, .js .hero.is-in .c2 { --tx: calc(8% + 27% * var(--fan, 1)); --ty: calc(-2% - 14% * var(--fan, 1)); --r: calc(2deg + 7deg * var(--fan, 1)); }
+  .deck { transform-style: flat; will-change: auto; perspective: none; }
+  .card { width: 64%; --z: 0px; }
+  .c1, .js .hero.is-in .c1 { --tx: calc(-8% - 21% * var(--fan, 1)); --ty: calc(-6% - 26% * var(--fan, 1)); --r: calc(-2deg - 8deg * var(--fan, 1)); }
+  .c2, .js .hero.is-in .c2 { --tx: calc(8% + 21% * var(--fan, 1)); --ty: calc(-2% - 14% * var(--fan, 1)); --r: calc(2deg + 7deg * var(--fan, 1)); }
   .c3, .js .hero.is-in .c3 { --tx: 0%; --ty: calc(8% + 26% * var(--fan, 1)); --r: calc(-1deg * var(--fan, 1)); }
   .js .hero.is-in.is-done .card { transition: none; animation: cardfloat 6s ease-in-out infinite; }
   .js .hero.is-in.is-done .c2 { animation-duration: 7s; animation-delay: -2s; }

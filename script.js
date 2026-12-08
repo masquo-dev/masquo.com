@@ -421,7 +421,7 @@
     let tp = 0; let cp = -1;
     let tx = 0; let ty = 0; let cx = 0; let cy = 0;
     let sx = 0; let sy = 0; let csx = 0; let csy = 0;
-    let tf = 0; let cf = 0;
+    let tf = 0.45; let cf = 0.45;
     let raf = 0;
     const frame = () => {
       raf = 0;
@@ -434,7 +434,6 @@
       if (deck && stacked.matches) {
         cf += (tf - cf) * 0.16;
         deck.style.setProperty('--fan', cf.toFixed(3));
-        deck.style.transform = `perspective(900px) rotateX(${((1 - cf) * 16).toFixed(2)}deg)`;
       }
       if (fine) { spot.style.setProperty('--sx', `${csx.toFixed(1)}px`); spot.style.setProperty('--sy', `${csy.toFixed(1)}px`); }
       const moving = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002 || Math.abs(sx - csx) + Math.abs(sy - csy) > 0.5 || Math.abs(tp - cp) > 0.001 || Math.abs(tf - cf) > 0.002;
@@ -449,7 +448,7 @@
         // 0 = les cartes arrivent en bas de l'écran (serrées), 1 = au milieu de l'écran (bien ouvertes)
         const r = deck.getBoundingClientRect();
         const vh = window.innerHeight;
-        tf = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh * 0.55)));
+        tf = 0.45 + 0.55 * Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh * 0.55)));
       }
       kick();
     };
