@@ -17,3 +17,4 @@ html[lang="fr"] .lens__in--l > * { zoom: 0.82; }
 .demo-done__k { margin: 0 0 6px; color: #e2563a; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .demo-done h2 { margin: 0 0 10px; font-family: var(--font-h, serif); font-size: 30px; font-weight: 400; }
 .demo-done p { margin: 0 0 18px; line-height: 1.5; }
+@media (max-width: 600px) and (max-height: 960px) { /* 9/12/2026 */ .demo-pay__btn { height: 42px; } .demo-note { margin-top: 6px; font-size: 11px; } }

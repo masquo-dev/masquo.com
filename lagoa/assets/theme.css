@@ -368,7 +368,7 @@ textarea.field__input { resize: vertical; min-height: 70px; }
 .show__obj.is-photo img { width: 100%; height: 100%; object-fit: cover; }
 /* panier sur un téléphone peu haut : photo plus petite, pour voir dès l'ouverture la paire choisie
    et « Ajoutez une paire : elle est offerte » (avant, la photo prenait toute la place entre le titre et le total) */
-@media (max-width: 600px) and (max-height: 760px) {
+@media (max-width: 600px) and (max-height: 960px) { /* 9/12 : tous les téléphones tenus droit, pour voir les 2 paires du duo sans faire défiler */
   .drawer__head { padding: 14px 22px 8px; }
   .drawer__title { font-size: calc(24px * var(--h-scale)); }
   .show { height: 116px; border-radius: 18px; }
@@ -941,3 +941,50 @@ body::after { content: none; }
 .lens__say .lens__title em { display: block; }
 .lens__slogan { margin-right: 6px; font-family: var(--font-h); font-size: 1.12em; font-weight: 400; }
 .lens__slogan em { font-style: italic; }
+
+/* téléphone (9/12/2026) : le décor du haut reste dans son cadre ; il débordait et recouvrait la moitié de la banderole
+   qui défile et la bande 1-2-3-4 (« overflow: visible » de l'ancien haut de page Prisme) */
+.hero.hero--lens { overflow: hidden; }
+/* panier : le « + » des paires proposées est dessiné au centre du rond (le caractère « + » tombait de travers) */
+.upsell__add { position: relative; display: grid; place-items: center; padding: 0; font-size: 0; }
+.upsell__add::before, .upsell__add::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 2px; border-radius: 1px; background: currentColor; transform: translate(-50%, -50%); }
+.upsell__add::after { transform: translate(-50%, -50%) rotate(90deg); }
+.upsell__p { margin: 1px 0 0; color: var(--c-accent); font-weight: 600; font-size: 12px; }
+/* la pastille « 1 paire achetée = 1 paire offerte » de la fiche mène au bloc de l'offre (avant : on aurait dit un bouton, sans effet) */
+a.pnote { text-decoration: none; cursor: pointer; }
+a.pnote:hover { filter: brightness(1.06); }
+.pnote__go { font-size: 12px; }
+.duo { scroll-margin-top: calc(var(--nav-h) + 16px); }
+/* « Les montures » : une vraie photo de paire (avant : une monture vide sans verres, seule sur la mer) */
+.feature__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+/* panier sur téléphone (9/12/2026) : lignes, barre de l'offre et pied plus compacts, pour voir les 2 paires du duo
+   dès l'ouverture (avant : chaque ligne faisait 130 px et la paire offerte restait cachée sous le total) */
+@media (max-width: 600px) {
+  .lines { margin-top: 12px; gap: 8px; }
+  .line { grid-template-columns: 56px 1fr auto; gap: 10px; padding: 10px 12px; align-items: start; }
+  .line__img { width: 56px; height: 56px; }
+  .line__p { grid-column: auto; text-align: right; font-size: 17px; }
+  .line__q { flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; }
+  .bogo-bar { margin-top: 10px; padding: 10px 14px; }
+  .bogo-bar__msg { margin-bottom: 6px; font-size: 14px; }
+  .bogo-bar__count { margin-top: 4px; }
+}
+@media (max-width: 600px) and (max-height: 960px) {
+  .show { height: 92px; }
+  .show__obj.is-photo { width: 72px; height: 72px; border-radius: 14px; }
+  .sum b { font-size: 24px; }
+  .sum__tax { margin: 0 0 6px; }
+  .pay__h { margin: 2px 0 6px; }
+  .btn-dream--checkout { margin-top: 8px; }
+}
+@media (max-width: 600px) and (max-height: 620px) { /* très petits téléphones (9/12/2026) */
+  .drawer__head { padding-top: 10px; padding-bottom: 6px; }
+  .show { height: 66px; border-radius: 14px; }
+  .show__obj.is-photo { width: 54px; height: 54px; border-radius: 12px; }
+  .bogo-bar__count { display: none; }
+  .bogo-bar__msg { font-size: 13px; }
+}
+/* menu sur téléphone (9/12/2026) : le flou de l'en-tête (backdrop-filter) « enfermait » le panneau du menu (position: fixed)
+   dans les 58 px de l'en-tête : sur les fiches, les collections et l'accueil défilé, le menu s'ouvrait vide */
+.nav:has(.mnav[open]), body.is-locked .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-bg); }

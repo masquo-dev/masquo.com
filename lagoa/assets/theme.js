@@ -428,7 +428,11 @@
         popBag();
         const drawer = $('cart-drawer');
         const sel = this.dataset.flySource;
-        const source = sel ? $(sel, this.scope) : null;
+        let source = sel ? $(sel, this.scope) : null;
+        /* le duo s'envole depuis ses propres photos ; une photo hors de l'écran ne s'envole pas (9/12/2026) */
+        const duoImg = free && free.value && paid ? $('.duo__card .duo__img', this.scope) : null;
+        if (duoImg) source = duoImg;
+        if (source) { const r = source.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) source = null; }
         drawer.open();
         fly(source);
       } catch (error) {

@@ -97,6 +97,7 @@
       return `<li class="upsell__item">
   <a href="${esc(p.url)}" class="upsell__img" data-card-img><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" width="450" height="450"></a>
   <p class="upsell__t">${esc(p.title)}</p>
+  <p class="upsell__p">${freeV ? esc(T.free_badge) : money(p.price)}</p>
   <product-form data-scope=".upsell__item" data-fly-source="[data-card-img]">
     <form action="/cart/add" method="post" class="upsell__form" novalidate>
       <input type="hidden" name="id" value="${addId}">${freeV ? '<input type="hidden" name="properties[_offer]" value="1+1">' : ''}
@@ -126,7 +127,9 @@
     const { free, paid } = counts();
     const over = free > paid;
     const rest = free < paid ? 1 : 0;
-    const first = byId.get(cart.items[0].id);
+    /* la paire achetée d'abord, la paire offerte ensuite (avant : la paire offerte du duo passait devant) */
+    const ordre = cart.items.slice().sort((a, b) => (byId.get(a.id).free ? 1 : 0) - (byId.get(b.id).free ? 1 : 0));
+    const first = byId.get(ordre[0].id);
     const show = `<div class="show" aria-hidden="true"><img class="show__bg" src="${esc(D.decor)}" alt="" loading="lazy"><div class="show__obj is-photo" data-fly-target><img src="${esc(first.img)}" alt="" loading="lazy" width="450" height="450"></div></div>`;
     const msg = over ? esc(T.bogo_wait) : (rest === 0 ? `<b>✓</b> ${esc(T.bogo_done)}` : esc(T.bogo_add));
     const bar = `<div class="bogo-bar${rest === 0 && !over ? ' is-done' : ''}" style="--pct: ${rest === 0 && !over ? 100 : 50}%">
@@ -134,7 +137,7 @@
   <div class="bogo-bar__track"><i></i></div>
   <p class="bogo-bar__count">${esc(fill(plural(T.bogo_progress, n), { count: n }))}</p>
 </div>`;
-    const lines = `<ul class="lines" aria-label="${esc(T.items)}">${cart.items.map(lineHTML).join('')}</ul>`;
+    const lines = `<ul class="lines" aria-label="${esc(T.items)}">${ordre.map(lineHTML).join('')}</ul>`;
     const note = `<label class="field field--note"><span class="field__label">${esc(T.note_label)}</span><textarea class="field__input" name="note" form="CartDrawerForm" maxlength="400" rows="2" data-cart-note>${esc(cart.note)}</textarea></label>`;
     const warn = over ? `<p class="sum__warn" role="alert">${esc(T.bogo_over)}</p>` : '';
     const express = over ? '' : `<p class="pay__h">${esc(T.express)}</p>
