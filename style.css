@@ -354,6 +354,8 @@ legend.pf__l { margin-bottom: 10px; }
   .js .hero.is-in.is-done .c2 { animation-duration: 7s; animation-delay: -2s; }
   .js .hero.is-in.is-done .c3 { animation-duration: 6.5s; animation-delay: -4s; }
   .card__cap { font-size: 11px; padding: 4px 9px; left: 7px; bottom: 7px; }
+  /* cartes de derrière : légende en HAUT, sinon la carte LAGOA de devant la cache (« …sation » sur iPhone SE) */
+  .c1 .card__cap, .c2 .card__cap { bottom: auto; top: 7px; }
 }
 @keyframes cardfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 /* téléphone / tablette : arrivée sur le formulaire après « Contact » (saut direct, puis fondu) ;

@@ -636,8 +636,11 @@
     const renderTs = () => {
       if (!SITEKEY || !window.turnstile || !human) return;
       if (tsId !== null) { try { window.turnstile.remove(tsId); } catch (x) { /* rien */ } tsId = null; }
+      // le format « flexible » fait au moins 300 px : sur un petit téléphone (320 px), il élargissait tout le formulaire
+      // et coupait son bord droit → format compact (150 px) quand la place manque
+      const narrow = human.getBoundingClientRect().width < 300;
       tsId = window.turnstile.render(human, {
-        sitekey: SITEKEY, theme: 'dark', language: L(), size: 'flexible', action: 'brief',
+        sitekey: SITEKEY, theme: 'dark', language: L(), size: narrow ? 'compact' : 'flexible', action: 'brief',
         callback: () => { if (errKey === 'human') showErr(''); },
       });
     };

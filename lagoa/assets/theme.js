@@ -313,7 +313,7 @@
       const add = buy && $('[data-add]', buy);
       this.mbtn.hidden = !form;
       if (!form) return;
-      this.mbtn.setAttribute('form', form.id);
+      this.mbtn.setAttribute('form', form.getAttribute('id')); // pas form.id : le champ caché name="id" du produit le remplace (le bouton ne visait plus rien)
       this.mbtn.disabled = !!(add && add.disabled);
     }
     pick(i, auto) {
