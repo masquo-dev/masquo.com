@@ -769,8 +769,9 @@ textarea.field__input { resize: vertical; min-height: 70px; }
   .lens__eyebrow { display: none; }
   .lens__in { padding: 4%; }
   .lens__title { font-size: 16px; }
-  .lens__pname { font-size: 14px; }
-  .lens__buy .price__now { font-size: 21px; }
+  .lens__pname { font-size: clamp(12px, 3.56vw, 14px); }
+  .lens__buy .price__now { font-size: clamp(17px, 5.35vw, 21px); }
+  .lens__buy .price { font-size: clamp(13px, 4.33vw, 17px); line-height: 1.25; } /* le prix barré reste dans le verre, même sur 320 px */
   .lens__buy .pform__price { margin-bottom: 0; }
   .lens__buy .btn-dream, .lens__buy .pform__dynamic { display: none; }
   .lens__under { bottom: 18px; gap: 10px; }
@@ -836,7 +837,8 @@ body::after { content: none; }
 .duo { display: block; margin: 18px 0 6px; padding: 16px; border-radius: 22px; background: linear-gradient(150deg, #fff6df, #ffe3b3); box-shadow: 0 18px 36px -24px rgba(120, 60, 0, 0.55); }
 .duo__h { margin: 0 0 12px; font-family: var(--font-h); font-size: 22px; line-height: 1.1; }
 .duo__h span { color: var(--c-accent-2); }
-.duo__pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.duo__pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.duo__card { min-width: 0; }
 .duo__card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 10px 12px; border-radius: 16px; background: #fff; box-shadow: 0 8px 18px -14px rgba(var(--c-text-rgb), 0.7); text-align: center; }
 .duo__card--free { box-shadow: 0 0 0 2px var(--c-accent-2), 0 8px 18px -14px rgba(var(--c-text-rgb), 0.7); }
 .duo__card.is-new { animation: duonew 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
@@ -869,6 +871,14 @@ body::after { content: none; }
   /* téléphone : l'étiquette passe AU-DESSUS de la photo (elle en cachait la moitié sur un iPhone SE), sur une ligne */
   .duo__tag { position: static; align-self: flex-start; padding: 3px 8px; font-size: 9.5px; letter-spacing: 0.05em; white-space: nowrap; }
   .duo__change { padding: 6px 12px; white-space: nowrap; }
+  /* les 2 cartes du duo tiennent dans le cadre, même avec SEYCHELLES sur un écran de 320 px */
+  .duo { padding: 12px; }
+  .duo__pair { gap: 4px; }
+  .duo__card { padding: 8px 6px 10px; }
+  .duo__plus { font-size: 26px; }
+  .duo__name { max-width: 100%; font-size: clamp(11px, 3.6vw, 17px); letter-spacing: 0.02em; }
+  .duo__tag { max-width: 100%; padding: 3px 7px; font-size: clamp(8.5px, 2.6vw, 9.5px); letter-spacing: 0.03em; white-space: normal; text-align: left; }
+  .duo__change { max-width: 100%; padding: 6px 9px; font-size: clamp(11.5px, 3.6vw, 13px); }
   .lens__tints { gap: 10px; }
   .lens__dot-img { width: 48px; height: 48px; }
   .lens__dot-name { font-size: 9.5px; letter-spacing: 0.1em; }

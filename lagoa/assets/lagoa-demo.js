@@ -10,7 +10,8 @@
   const T = D.t;
   const byId = new Map(D.cat.map((v) => [String(v.id), v]));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (c) => `€${(c / 100).toFixed(2).replace('.', ',')}`;
+  // prix à la française « 39,00 € » sur les pages françaises, « €39.00 » sur les pages anglaises
+  const money = (c) => (D.lang === 'fr' ? `${(c / 100).toFixed(2).replace('.', ',')} €` : `€${(c / 100).toFixed(2)}`);
   const plural = (o, n) => (typeof o === 'string' ? o : (D.lang === 'fr' ? (n <= 1 ? o.one : o.other) : (n === 1 ? o.one : o.other)));
   const fill = (s, vars) => String(s).replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in vars ? vars[k] : m));
   const icon = {
@@ -140,7 +141,7 @@
 <div class="pay__express demo-pay"><button type="button" class="demo-pay__btn" data-demo-pay>Google Pay</button><button type="button" class="demo-pay__btn" data-demo-pay>Apple Pay</button></div>`;
     const foot = `<footer class="drawer__foot">
   <form action="/cart" method="post" id="CartDrawerForm" novalidate></form>
-  <div class="sum"><span>${esc(T.total)}</span><b>${money(total())} EUR</b></div>
+  <div class="sum"><span>${esc(T.total)}</span><b>${money(total())}${D.lang === 'fr' ? '' : ' EUR'}</b></div>
   <p class="sum__tax">${esc(T.taxes)}</p>
   ${warn}${express}
   <button type="submit" name="checkout" form="CartDrawerForm" class="btn-dream btn-dream--checkout"${over ? ' disabled' : ''}><span>${esc(T.checkout)}</span><i class="btn-dream__shine" aria-hidden="true"></i></button>
