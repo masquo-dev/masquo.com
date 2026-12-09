@@ -24,7 +24,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const NB = ' ';
-const VER = '2612e'; // change it (and in index.html) when the films or code change
+const VER = '2612f'; // change it (and in index.html) when the films or code change
 
 /* ---------------- texts ---------------- */
 const T = {
@@ -67,7 +67,7 @@ const T = {
     },
     'visit.eyebrow': '08 · Visit', 'visit.l1': 'Come and see', 'visit.l2': '<em>the show villa.</em>',
     'visit.lead': 'Private visits every day, by appointment. The brochure has every plan, every view and every price.',
-    'visit.book': 'Book a private visit', 'visit.brochure': 'Download the brochure',
+    'visit.more': 'Fictional program · notices & privacy', 'visit.book': '<span class="lg">Book a private visit</span><span class="sh">Book a visit</span>', 'visit.brochure': '<span class="lg">Download the brochure</span><span class="sh">Brochure</span>',
     'visit.fine': 'Solaria is a fictional program with sample prices, created as a demo website by <a href="https://masquo.com">Masquo</a>: websites for real-estate developers and architects. Videos: Pexels. Materials in real-time 3D. IP address, approximate location (country, region, city), internet provider, page visited, source, browser and language are kept for 30 days, for security and statistics.',
     'toast.book': '<b>Demo website.</b> Solaria is a fictional program: on a real site, this button books a visit in the sales team’s calendar.',
     'toast.brochure': '<b>Demo website.</b> On a real site, the PDF brochure with every plan downloads here.',
@@ -113,7 +113,7 @@ const T = {
     },
     'visit.eyebrow': '08 · Visite', 'visit.l1': 'Venez découvrir', 'visit.l2': '<em>la villa témoin.</em>',
     'visit.lead': 'Visites privées tous les jours, sur rendez-vous. La brochure contient chaque plan, chaque vue et chaque prix.',
-    'visit.book': 'Réserver une visite privée', 'visit.brochure': 'Télécharger la brochure',
+    'visit.more': 'Programme fictif · mentions et vie privée', 'visit.book': '<span class="lg">Réserver une visite privée</span><span class="sh">Réserver une visite</span>', 'visit.brochure': '<span class="lg">Télécharger la brochure</span><span class="sh">La brochure</span>',
     'visit.fine': `Solaria est un programme fictif aux prix d’exemple, créé comme site de démonstration par <a href="https://masquo.com">Masquo</a>${NB}: des sites pour promoteurs immobiliers et architectes. Vidéos${NB}: Pexels. Matériaux en 3D temps réel. Adresse IP, lieu approximatif (pays, région, ville), opérateur, page visitée, provenance, navigateur et langue enregistrés 30 jours, pour la sécurité et les statistiques.`,
     'toast.book': `<b>Site de démonstration.</b> Solaria est un programme fictif${NB}: sur un vrai site, ce bouton réserve une visite dans l’agenda de l’équipe commerciale.`,
     'toast.brochure': '<b>Site de démonstration.</b> Sur un vrai site, la brochure PDF avec tous les plans se télécharge ici.',
@@ -282,7 +282,7 @@ function go(i, now = performance.now() / 1000) {
   showCaption(-1);
   clearTimeout(NAV.capTimer);
   const s = STEPS[i];
-  if (s.layer === 'mats') Mats.build();
+  if (s.layer === 'mats') { Mats.build(); fitCaps(); MAT_SHIFT = matShift(); }
   if (s.layer === 'mp') placePins();
   setPlanFull(false);
   if (s.layer === 'plan') { PLAN_FLOOR = 0; drawPlan(); fillVilla(); }
@@ -619,17 +619,55 @@ function buildMatLabels() {
   $('#matLabels').innerHTML = Mats.labels.map(([k]) => `<div class="mat"><b>${D[k][0]}</b>${D[k][1]}</div>`).join('');
 }
 let pv = null; // créé après le chargement de three.js
+// téléphone tenu droit : décalage (px) qui remonte les matériaux 3D entre le menu et le texte, au lieu de les cacher dessous
+let MAT_SHIFT = 0, MAT_APPLIED = -1, MAT_ZOOM = 1, ZOOM_APPLIED = 1, MAT_LIMIT = Infinity;
+function matShift() {
+  MAT_ZOOM = 1; MAT_LIMIT = Infinity;
+  if (!PHONE_UP.matches) return 0;
+  const cap = $('.beat[data-step="materials"] .cap');
+  const k = parseFloat(cap.style.getPropertyValue('--fit')) || 1;
+  const capTop = cap.offsetTop + cap.offsetHeight * (1 - k);
+  const top = $('.nav').getBoundingClientRect().bottom, target = (top + capTop) / 2;
+  MAT_LIMIT = capTop - 6; // aucune étiquette ne descend sur le texte
+  MAT_ZOOM = Math.min(1, (capTop - top - 8) / (innerHeight * 0.46)); // petit écran : le groupe (46 % de la hauteur) se réduit pour tenir
+  return Math.max(0, Math.round(innerHeight * (0.5 + 0.04 * MAT_ZOOM) - target)); // le groupe est centré 4 % sous le milieu
+}
 function renderMats(now, dt) {
   const a = -0.55 + Math.sin(now * 0.12) * 0.28;
   const dist = portrait() ? 9.5 : 7.6;
   camera.position.set(Math.sin(a) * dist + (portrait() ? 0 : -1.2), portrait() ? 4.2 : 3.1, Math.cos(a) * dist);
   camera.lookAt(portrait() ? 0 : -0.9, portrait() ? 1.4 : 0.9, -0.3);
+  if (MAT_SHIFT !== MAT_APPLIED || MAT_ZOOM !== ZOOM_APPLIED) {
+    MAT_APPLIED = MAT_SHIFT; ZOOM_APPLIED = camera.zoom = MAT_ZOOM;
+    if (MAT_SHIFT) camera.setViewOffset(innerWidth, innerHeight, 0, MAT_SHIFT, innerWidth, innerHeight); else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
   composer.render(dt);
   if (!pv) pv = new THREE.Vector3();
-  $$('.mat', $('#matLabels')).forEach((el, k) => {
+  const L = $$('.mat', $('#matLabels')).map((el, k) => {
     pv.set(...Mats.labels[k][1]).project(camera);
-    el.style.transform = `translate(${((pv.x * 0.5 + 0.5) * innerWidth).toFixed(1)}px, ${((-pv.y * 0.5 + 0.5) * innerHeight).toFixed(1)}px) translate(-10%, -50%)`;
+    const w = el._w || (el._w = el.offsetWidth), h = el._h || (el._h = el.offsetHeight); // gardées en mémoire : pas de mesure à chaque image
+    const x = Math.min(Math.max((pv.x * 0.5 + 0.5) * innerWidth - 0.1 * w, 6), innerWidth - w - 6); // jamais coupée au bord
+    return { el, x, y: (-pv.y * 0.5 + 0.5) * innerHeight, w, h };
+  }).sort((a, b) => a.y - b.y);
+  // deux étiquettes qui se touchent : la plus basse descend, en douceur selon la part qui se chevauche (pas de saut)
+  L.forEach((a, i) => {
+    for (let j = 0; j < i; j++) {
+      const b = L[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + 8; // +8 : elles s'écartent avant de se toucher
+      const need = (a.h + b.h) / 2 + 4 - (a.y - b.y);
+      if (ox > 0 && need > 0) a.y += need * Math.min(1, ox / 10);
+    }
   });
+  // petit téléphone : la plus basse s'arrête au-dessus du texte, celles du dessus remontent pour lui laisser la place
+  if (MAT_LIMIT < Infinity) L.slice().reverse().forEach((a, i, R) => {
+    a.y = Math.min(a.y, MAT_LIMIT - a.h / 2);
+    for (let j = 0; j < i; j++) {
+      const b = R[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + 8; // +8 : elles s'écartent avant de se toucher
+      const over = a.y - (b.y - (a.h + b.h) / 2 - 4);
+      if (ox > 0 && over > 0) a.y -= over * Math.min(1, ox / 10);
+    }
+  });
+  L.forEach(a => { a.el.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px) translate(0, -50%)`; });
 }
 let lastT = 0;
 function loop(ms) {
@@ -705,6 +743,11 @@ function bindUI() {
     }
     if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx) && !e.target.closest('a, button')) go(NAV.cur + (dy > 0 ? 1 : -1));
   }, { passive: true });
+  $('#fineBtn').addEventListener('click', () => {
+    const b = $('#fineBtn'), open = b.closest('.beat').classList.toggle('fine-open');
+    b.setAttribute('aria-expanded', String(open));
+    fitCaps();
+  });
   addEventListener('keydown', (e) => {
     const k = e.key;
     if (k === 'Escape' && PLAN_FULL) { setPlanFull(false); return; }
@@ -717,6 +760,7 @@ function bindUI() {
     rt = setTimeout(() => {
       layoutMasterplan();
       layoutPlan();
+      MAT_SHIFT = matShift(); MAT_APPLIED = -1;
       if (!Mats.ready) return;
       renderer.setSize(innerWidth, innerHeight, false);
       composer.setSize(innerWidth, innerHeight);

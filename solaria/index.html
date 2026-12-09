@@ -12,14 +12,14 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/polices.css">
-<link rel="stylesheet" href="style.css?v=2612e">
+<link rel="stylesheet" href="style.css?v=2612f">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/three.module.js",
   "three/addons/": "./vendor/three/addons/"
 } }
 </script>
-<script type="module" src="main.js?v=2612e"></script>
+<script type="module" src="main.js?v=2612f"></script>
 <script src="/m.js?v=2" defer></script>
 </head>
 <body class="is-loading">
@@ -153,7 +153,8 @@
         <button class="btn btn--gold" type="button" data-book data-t="visit.book">Book a private visit</button>
         <button class="btn btn--ghost" type="button" data-brochure data-t="visit.brochure">Download the brochure</button>
       </span></p>
-      <p class="fine ln"><span data-t="visit.fine">Solaria is a fictional program with sample prices, created as a demo website by <a href="https://masquo.com">Masquo</a>: websites for real-estate developers and architects. Videos: Pexels. Materials in real-time 3D. IP address, approximate location (country, region, city), internet provider, page visited, source, browser and language are kept for 30 days, for security and statistics.</span></p>
+      <p class="finetoggle ln"><span><button type="button" id="fineBtn" aria-expanded="false" aria-controls="fine" data-t="visit.more">Fictional program · notices</button></span></p>
+      <p class="fine ln" id="fine"><span data-t="visit.fine">Solaria is a fictional program with sample prices, created as a demo website by <a href="https://masquo.com">Masquo</a>: websites for real-estate developers and architects. Videos: Pexels. Materials in real-time 3D. IP address, approximate location (country, region, city), internet provider, page visited, source, browser and language are kept for 30 days, for security and statistics.</span></p>
     </div>
   </section>
 </main>

@@ -751,13 +751,13 @@ textarea.field__input { resize: vertical; min-height: 70px; }
 .lens__mbtn { display: none; }
 .lens__mbtn[hidden] { display: none !important; }
 @media (max-width: 900px) {
-  .hero--lens .lens__pair { --pw: 118vw; left: 50%; top: 42%; }
+  .hero--lens .lens__pair { --pw: 98vw; left: 50%; top: 42%; } /* toute la paire tient dans l'écran (avant 118vw : coupée des deux côtés) */
   .lens__shade { height: 52%; }
   .lens__eyebrow { display: none; }
   .lens__in { padding: 4%; }
-  .lens__title { font-size: 17px; }
-  .lens__pname { font-size: 15px; }
-  .lens__buy .price__now { font-size: 22px; }
+  .lens__title { font-size: 16px; }
+  .lens__pname { font-size: 14px; }
+  .lens__buy .price__now { font-size: 21px; }
   .lens__buy .pform__price { margin-bottom: 0; }
   .lens__buy .btn-dream, .lens__buy .pform__dynamic { display: none; }
   .lens__under { bottom: 18px; gap: 10px; }
@@ -856,6 +856,14 @@ body::after { content: none; }
   .lens__tints { gap: 10px; }
   .lens__dot-img { width: 48px; height: 48px; }
   .lens__dot-name { font-size: 9.5px; letter-spacing: 0.1em; }
+}
+/* petits téléphones (320 à 380 px) : les 5 pastilles tiennent sur UNE rangée (avant, la 5e passait dessous et les pastilles
+   recouvraient le prix écrit dans le verre) */
+@media (max-width: 380px) {
+  .lens__tints { gap: 6px; }
+  .lens__dot { gap: 5px; }
+  .lens__dot-img { width: 44px; height: 44px; }
+  .lens__dot-name { font-size: 8.5px; letter-spacing: 0.06em; }
 }
 @media (prefers-reduced-motion: reduce) {
   body::after { animation: none; }
