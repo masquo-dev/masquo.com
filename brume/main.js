@@ -260,9 +260,12 @@ let engraveTimer = 0, engraveAnim = 0;
 function fitText(nodes, txt, caps) {
   const base = caps ? 44 : 66;
   nodes.forEach((t) => { t.textContent = txt; t.style.fontSize = `${base}px`; });
-  let w = 0;
-  try { w = nodes[nodes.length - 1].getComputedTextLength(); } catch (e) { w = 0; }
-  if (w > ENG.maxW) { const f = base * ENG.maxW / w; nodes.forEach((t) => { t.style.fontSize = `${f.toFixed(1)}px`; }); w = ENG.maxW; }
+  /* largeur vraiment dessinée : selon le navigateur, l'espacement des majuscules n'est pas compté par
+     getComputedTextLength (Safari) ; on prend la plus grande des deux mesures, sinon un long prénom en majuscules
+     dépassait de la zone gravée et ses premières et dernières lettres étaient coupées */
+  const mesure = (t) => { let a = 0, b = 0; try { a = t.getComputedTextLength(); } catch (e) { a = 0; } try { b = t.getBBox().width; } catch (e) { b = 0; } return Math.max(a, b); };
+  let w = mesure(nodes[nodes.length - 1]);
+  if (w > ENG.maxW) { const f = base * ENG.maxW / w; nodes.forEach((t) => { t.style.fontSize = `${f.toFixed(1)}px`; }); w = Math.min(ENG.maxW, mesure(nodes[nodes.length - 1]) || ENG.maxW); }
   return w || 160;
 }
 function setText(name) {
@@ -411,10 +414,15 @@ function setupPay() { $('#payFallback').hidden = false; }
 function showDone() {
   const first = CART[0];
   $('#doneNum').textContent = NUM;
-  $('#doneName').textContent = (first && first.name) || 'BRUME';
+  const dn = $('#doneName');
+  dn.textContent = (first && first.name) || 'BRUME';
+  dn.classList.toggle('caps', !!(first && first.style === 'caps'));
   CART = []; saveCart(); renderCart();
   closeCart();
   $('#done').classList.add('is-on'); $('#done').setAttribute('aria-hidden', 'false');
+  /* un long prénom (12 lettres) tient dans la carte, même sur un téléphone de 320 px */
+  dn.style.fontSize = '';
+  if (dn.scrollWidth > dn.clientWidth + 1) dn.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(dn).fontSize) * dn.clientWidth / dn.scrollWidth * 0.97)}px`;
   $('#doneClose').focus();
 }
 let toastT = 0;

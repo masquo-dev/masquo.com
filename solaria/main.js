@@ -24,7 +24,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const NB = ' ';
-const VER = '2612f'; // change it (and in index.html) when the films or code change
+const VER = '2612h'; // change it (and in index.html) when the films or code change
 
 /* ---------------- texts ---------------- */
 const T = {
@@ -54,7 +54,7 @@ const T = {
     'choose.lead.touch': 'Each point is a villa. Tap it to open its plan and its price.', 'club.short': 'Club house',
     'st.free': 'available', 'st.hold': 'reserved', 'st.sold': 'sold',
     'badge.free': 'Available', 'badge.hold': 'Reserved', 'badge.sold': 'Sold', club: 'Club house & shared pool',
-    'villa.book': 'Book a visit', 'villa.back': 'Back to the map', villa: 'Villa', beds: 'bedrooms',
+    'villa.book': 'Book a visit', 'villa.back': '<span class="nb-l">Back to the map</span><span class="nb-s">← Back</span>', villa: 'Villa', beds: 'bedrooms',
     'plan.zoom': 'Enlarge the plan', 'plan.zoomS': 'Enlarge', 'plan.close': 'Close', 'chap.tap': 'Tap the picture to see the next one',
     'sp.int': 'Living space', 'sp.plot': 'Plot', 'sp.pool': 'Infinity pool', 'sp.terr': 'Terraces',
     'p.living': 'Living room', 'p.dining': 'Dining', 'p.kitchen': 'Kitchen', 'p.suite': 'Guest suite', 'p.bath': 'Bath',
@@ -100,7 +100,7 @@ const T = {
     'choose.lead.touch': 'Chaque point est une villa. Touchez-le pour ouvrir son plan et son prix.', 'club.short': 'Club house',
     'st.free': 'disponibles', 'st.hold': 'réservées', 'st.sold': 'vendues',
     'badge.free': 'Disponible', 'badge.hold': 'Réservée', 'badge.sold': 'Vendue', club: 'Club house et piscine commune',
-    'villa.book': 'Réserver une visite', 'villa.back': 'Retour au plan', villa: 'Villa', beds: 'chambres',
+    'villa.book': 'Réserver une visite', 'villa.back': '<span class="nb-l">Retour au plan</span><span class="nb-s">← Retour</span>', villa: 'Villa', beds: 'chambres',
     'plan.zoom': 'Agrandir le plan', 'plan.zoomS': 'Agrandir', 'plan.close': 'Fermer', 'chap.tap': 'Touchez l’image pour voir la suite',
     'sp.int': 'Surface habitable', 'sp.plot': 'Terrain', 'sp.pool': 'Piscine à débordement', 'sp.terr': 'Terrasses',
     'p.living': 'Salon', 'p.dining': 'Salle à manger', 'p.kitchen': 'Cuisine', 'p.suite': 'Suite invités', 'p.bath': 'Bain',

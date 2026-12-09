@@ -119,7 +119,10 @@ body.plan-full .steps, body.plan-full .next { opacity: 0; pointer-events: none; 
 .plan svg .t * { vector-effect: non-scaling-stroke; }
 .plan svg .arrow, .plan svg .dim { fill: none; stroke: rgba(246, 241, 232, 0.7); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .plan svg .north { fill: #e9c46a; }
-.plan svg text { font-family: var(--f-body); text-anchor: middle; paint-order: stroke; stroke: rgba(12, 10, 8, 0.9); stroke-width: 0.1; stroke-linejoin: round; }
+.plan svg text { font-family: var(--f-body); paint-order: stroke; stroke: rgba(12, 10, 8, 0.9); stroke-width: 0.1; stroke-linejoin: round; }
+/* les textes du plan sont centrés, sauf ceux qui donnent leur propre alignement (nom de l'étage à droite, échelle à gauche) :
+   sans ce « :not », la règle écrasait leur alignement et « Rez-de-chaussée » sortait de l'écran sur téléphone */
+.plan svg text:not([text-anchor]) { text-anchor: middle; }
 .plan svg .ln1 { fill: #f6f1e8; font-weight: 600; letter-spacing: 0.06em; }
 .plan svg .ln2 { fill: #e9c46a; font-family: var(--f-serif); }
 .plan svg .dimt { fill: #cfc6b6; font-weight: 600; letter-spacing: 0.04em; }
@@ -205,7 +208,9 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
 .beat--hero .eyebrow > span { padding: 7px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 194, 14, 0.25); }
 .beat[data-step="choose"] .cap { top: 104px; bottom: auto; }
 .eyebrow { margin: 0 0 16px; font: 600 12px/1.2 var(--f-body); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-soft); }
-.h1, .h2 { margin: 0; font-family: var(--f-serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.02; text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5); }
+/* ombres en « drop-shadow » : les lignes sont dans des masques (.ln, overflow hidden) qui coupaient l'ombre du texte
+   en rectangles sombres à bords nets, bien visibles sur la vidéo du téléphone */
+.h1, .h2 { margin: 0; font-family: var(--f-serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.02; filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5)); }
 .h1 { font-size: clamp(46px, 6.6vw, 120px); }
 .h2 { font-size: clamp(34px, 3.8vw, 64px); }
 .lead { margin: 18px 0 0; font-size: clamp(16px, 1.15vw, 19px); color: #e8e1d4; }
@@ -350,11 +355,10 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
     left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); pointer-events: none; }
   .beat[data-step="inside"] .card, .beat[data-step="evening"] .card { background: none; box-shadow: none; padding: 0 6px; }
   .beat[data-step="inside"] .h2, .beat[data-step="evening"] .h2 { display: none; }
-  .beat[data-step="inside"] .eyebrow, .beat[data-step="evening"] .eyebrow { margin-bottom: 6px; font-size: 10px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
-  .beat[data-step="inside"] .room.ln, .beat[data-step="evening"] .room.ln { margin-top: 0; }
-  .beat[data-step="inside"] .room__count, .beat[data-step="evening"] .room__count { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
-  .beat[data-step="inside"] .room__name, .beat[data-step="evening"] .room__name { font-size: 30px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
-  .beat[data-step="inside"] .room__line, .beat[data-step="evening"] .room__line { font-size: 14px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="inside"] .eyebrow, .beat[data-step="evening"] .eyebrow { margin-bottom: 6px; font-size: 10px; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)); }
+  .beat[data-step="inside"] .room.ln, .beat[data-step="evening"] .room.ln { margin-top: 0; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 9px rgba(0, 0, 0, 0.55)); }
+  .beat[data-step="inside"] .room__name, .beat[data-step="evening"] .room__name { font-size: 30px; }
+  .beat[data-step="inside"] .room__line, .beat[data-step="evening"] .room__line { font-size: 14px; }
   .beat[data-step="inside"] .room__bar, .beat[data-step="evening"] .room__bar { display: none; }
   .beat[data-step="inside"] .rooms.ln, .beat[data-step="evening"] .rooms.ln { margin-top: 6px; }
   .beat[data-step="inside"] .rooms > span, .beat[data-step="evening"] .rooms > span { display: flex; flex-wrap: nowrap; gap: 5px; width: 100%; }
@@ -366,7 +370,7 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .beat[data-step="inside"] .rooms button[aria-pressed="true"], .beat[data-step="evening"] .rooms button[aria-pressed="true"] { background: none; }
   .beat[data-step="inside"] .rooms button[aria-pressed="true"]::before, .beat[data-step="evening"] .rooms button[aria-pressed="true"]::before { background: var(--gold); }
   .beat[data-step="inside"] .taphint, .beat[data-step="evening"] .taphint { display: block; margin: 0; font-size: 11px; letter-spacing: 0.04em;
-    color: rgba(246, 241, 232, 0.72); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+    color: rgba(246, 241, 232, 0.72); filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)); }
 }
 /* « Le site » et « Architecture » sur téléphone tenu droit : même plein écran que la visite et le soir,
    le titre et le texte posés sur l'image en bas, sans cadre */
@@ -378,19 +382,20 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .fw[data-film="place"] .fi::before, .fw[data-film="architecture"] .fi::before { content: ""; position: absolute; z-index: 1;
     left: 0; right: 0; top: 0; height: 130px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); pointer-events: none; }
   .beat[data-step="place"] .card, .beat[data-step="architecture"] .card { background: none; box-shadow: none; padding: 0 6px; }
-  .beat[data-step="place"] .eyebrow, .beat[data-step="architecture"] .eyebrow { margin-bottom: 8px; font-size: 10px; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
-  .beat[data-step="place"] .h2, .beat[data-step="architecture"] .h2 { font-size: 31px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); }
-  .beat[data-step="place"] .lead, .beat[data-step="architecture"] .lead { margin-top: 10px; font-size: 14px; line-height: 1.5; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+  .beat[data-step="place"] .eyebrow, .beat[data-step="architecture"] .eyebrow { margin-bottom: 8px; font-size: 10px; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)); }
+  .beat[data-step="place"] .h2, .beat[data-step="architecture"] .h2 { font-size: 31px; filter: drop-shadow(0 2px 9px rgba(0, 0, 0, 0.85)); }
+  .beat[data-step="place"] .lead, .beat[data-step="architecture"] .lead { margin-top: 10px; font-size: 14px; line-height: 1.5; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, 0.9)); }
   .beat[data-step="place"] .facts { margin-top: 12px; }
   .beat[data-step="place"] .facts > span { gap: 6px; }
   .beat[data-step="place"] .facts b { padding: 7px 11px; font-size: 12px; background: rgba(0, 0, 0, 0.5); }
 }
 
-/* petits téléphones (320 à 380 px) : le bouton du haut dit « Visiter » (sinon « Réserver une visite » sortait de l'écran) */
+/* petits téléphones (320 à 380 px) : le bouton du haut dit « Visiter » (sinon « Réserver une visite » sortait de l'écran),
+   et « Retour au plan » de la fiche villa devient « ← Retour » (sinon il était coupé à droite) */
 .nb-s { display: none; }
 @media (max-width: 380px) {
-  .nav .nb-l { display: none; }
-  .nav .nb-s { display: inline; }
+  .nav .nb-l, .cta .nb-l { display: none; }
+  .nav .nb-s, .cta .nb-s { display: inline; }
 }
 
 /* téléphone tenu droit : accueil, matériaux, disponibilités et visite. Le texte ne doit plus cacher l'image.
@@ -405,7 +410,7 @@ main { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
   .cap--hero { top: calc(86px + env(safe-area-inset-top)); display: flex; flex-direction: column; }
   .beat--hero .eyebrow { margin: 0 0 10px; padding: 0; font-size: 10.5px; letter-spacing: 0.2em; }
   .beat--hero .eyebrow > span { padding: 6px 11px; }
-  .cap--hero .h1 { font-size: clamp(34px, 10.4vw, 44px); text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55); }
+  .cap--hero .h1 { font-size: clamp(34px, 10.4vw, 44px); filter: drop-shadow(0 2px 11px rgba(0, 0, 0, 0.6)); }
   .cap--hero .facts { margin-top: auto; }
   .cap--hero .facts > span { gap: 6px; }
   .cap--hero .facts b { padding: 7px 10px; font-size: 11.5px; letter-spacing: 0.05em; white-space: nowrap; background: rgba(0, 0, 0, 0.5); }

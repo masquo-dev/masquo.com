@@ -553,3 +553,7 @@ h2 em.is-split .w > span { background: var(--sunset); -webkit-background-clip: t
 /* vérification « je suis humain » (Cloudflare Turnstile) : la place est gardée pour que rien ne saute */
 .pf-human { display: none; }
 .pf-human.is-on { display: block; min-height: 65px; }
+
+/* visionneuse : « Touchez » sur un écran tactile, « Cliquez » avec une souris */
+.hint-t { display: none; }
+@media (hover: none) and (pointer: coarse) { .hint-m { display: none; } .hint-t { display: inline; } }

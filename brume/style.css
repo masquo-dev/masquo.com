@@ -108,7 +108,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* gravure */
 .engrave { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .e-name, .c-name { text-anchor: middle; font-family: "Pinyon Script", cursive; font-size: 66px; }
-.engrave.caps .e-name, .cart__bottle.caps .c-name { font-family: var(--serif); font-weight: 600; font-size: 44px; letter-spacing: 6px; }
+.engrave.caps .e-name, .cart__bottle.caps .c-name { font-family: var(--serif); font-weight: 600; font-size: 44px; letter-spacing: 0.136em; /* 6 px à 44 px : l'espacement suit la taille quand un long prénom est réduit */ }
 .e-num { text-anchor: middle; font: 600 13px var(--sans); letter-spacing: 4px; }
 
 /* étincelles du cristal */
@@ -345,6 +345,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .legal__in { position: relative; padding: 30px clamp(20px, 4vw, 40px) 34px; }
 .legal__in .cart__x { position: absolute; right: 16px; top: 16px; }
 .legal .legal__demo { color: #fff; } .legal__demo { display: inline-block; margin: 0 0 10px; padding: 5px 12px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12px; }
+/* la pastille « Document d'exemple » ne passe plus sous la croix de fermeture (sur téléphone, la croix cachait « boutique ») :
+   sur ordinateur elle s'arrête avant la croix ; sur téléphone elle passe SOUS la croix, sur toute la largeur */
+.legal__demo { max-width: calc(100% - 48px); }
+@media (max-width: 560px) { .legal__in { padding-top: 64px; } .legal__demo { max-width: none; border-radius: 16px; line-height: 1.4; } }
 .legal h2 { margin: 0 0 14px; font: 500 38px/1.05 var(--serif); }
 .legal h3 { margin: 18px 0 6px; font: 600 15px/1.3 var(--sans); }
 .legal p, .legal li { color: var(--ink-2); font-size: 15px; }
@@ -359,10 +363,12 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- confirmation ---------- */
 .done { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(80, 10, 60, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); visibility: hidden; opacity: 0; transition: opacity 0.3s; }
 .done.is-on { visibility: visible; opacity: 1; }
-.done__card { width: min(440px, 100%); padding: 34px 30px 28px; border-radius: 28px; background: linear-gradient(170deg, #fff, #ffe9f4); text-align: center; box-shadow: 0 30px 80px -20px rgba(120, 30, 110, 0.6); }
+.done { grid-template-columns: minmax(0, 1fr); }
+.done__card { min-width: 0; width: min(440px, 100%); padding: 34px clamp(18px, 6vw, 30px) 28px; border-radius: 28px; background: linear-gradient(170deg, #fff, #ffe9f4); text-align: center; box-shadow: 0 30px 80px -20px rgba(120, 30, 110, 0.6); }
 .done__title { margin: 6px 0 0; font: 500 42px/1 var(--serif); }
-.done__name { margin: 8px 0 14px; font: 400 60px/1 "Pinyon Script", cursive; background: linear-gradient(90deg, var(--rose), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.done__card p { color: var(--ink-2); }
+.done__name { margin: 8px 0 14px; font: 400 60px/1 "Pinyon Script", cursive; white-space: nowrap; background: linear-gradient(90deg, var(--rose), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.done__name.caps { font: 600 44px/1.15 var(--serif); letter-spacing: 0.1em; text-transform: uppercase; }
+.done__card p:not(.done__name) { color: var(--ink-2); } /* le prénom garde son dégradé rose-orange (cette règle le rendait gris) */
 .done__card .pay__fallback { margin-top: 14px; }
 
 .toast { position: fixed; z-index: 95; left: 50%; top: 78px; width: min(480px, calc(100% - 32px)); padding: 14px 18px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 15px; transform: translate(-50%, -10px); opacity: 0; visibility: hidden; transition: all 0.3s; }

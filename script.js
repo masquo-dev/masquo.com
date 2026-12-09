@@ -163,7 +163,7 @@
     'ft.p': 'Boutiques Shopify, automatisations, tableaux de bord Excel et applis Android.',
     'ft.also': 'Aussi sur',
     'f.priv': 'Adresse IP, lieu approximatif (pays, région, ville), opérateur, page visitée, provenance, navigateur et langue enregistrés 30 jours, pour la sécurité et les statistiques.',
-    'lb.hint': 'Cliquez sur l’image pour zoomer · faites défiler pour tout voir',
+    'lb.hint': '<span class="hint-m">Cliquez sur l’image pour zoomer</span><span class="hint-t">Touchez l’image pour zoomer</span> · faites défiler pour tout voir',
   };
   const ARIA = {
     en: { deck: 'Three of my projects', prev: 'Previous', next: 'Next', cats: 'Categories', close: 'Close' },
