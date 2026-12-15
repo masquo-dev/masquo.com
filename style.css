@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; }
 .lang button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--lime); }
 
 /* ---------- 1. haut de page : le titre à gauche, la machine à droite ---------- */
-.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 104px 0 64px; }
+.hero { position: relative; min-height: calc(100vh - 66px); display: flex; align-items: center; overflow: hidden; padding: 104px 0 64px; }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 30px; align-items: center; }
 .hero__txt { container-type: inline-size; }
 .hero h1 { font-size: min(9.4cqw, 74px); line-height: 1.02; }
@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; }
 .facts b { color: var(--ink); font-weight: 600; }
 
 /* la machine : sa taille est fixée par son propre format, pour que les cases cliquables tombent pile sur l'image */
-.machine { position: relative; justify-self: end; width: min(100%, calc((100vh - 150px) * 2000 / 1872)); aspect-ratio: 2000 / 1872; }
+.machine { position: relative; justify-self: end; width: min(100%, calc((100vh - 216px) * 2000 / 1872)); aspect-ratio: 2000 / 1872; }
 .machine > img { width: 100%; height: 100%; border-radius: 4px; }
 .machine__c { position: absolute; border-radius: 6px; transition: box-shadow .25s ease, background-color .25s ease; }
 .machine__c:hover, .machine__c:focus-visible { outline: 0; background: rgba(182, 255, 0, .07); box-shadow: inset 0 0 0 3px var(--lime); }
@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; }
 /* en descendant, le texte du haut remonte un peu et s'efface (valeur --p posée par le script) */
 .hero__txt { transform: translate3d(0, calc(var(--p, 0) * -60px), 0); opacity: calc(1 - var(--p, 0) * .55); }
 
-/* ---------- bandeau des outils ---------- */
+/* ---------- bandeau des outils : sur ordinateur, il se voit en bas du premier écran (le haut de page lui laisse 66 px) ---------- */
 .tools { display: flex; align-items: center; gap: 26px; padding: 18px 0 18px max(24px, (100% - var(--wrap)) / 2); border-block: 1px solid var(--line); }
 .tools__t { flex: none; font-size: 14px; font-weight: 600; color: var(--mut-2); }
 .tools__view { overflow: hidden; contain: inline-size; min-width: 0; flex: 1;
@@ -205,6 +205,17 @@ button { font: inherit; color: inherit; }
 .b2 h3 { font-size: clamp(22px, 2.2vw, 32px); margin-bottom: 14px; }
 .b2__tels { display: flex; gap: 24px; }
 .b2__tels .tel { width: 170px; }
+
+/* B3 · BRAISE : le même tambour, du grain vert au grain brun */
+.b3 { padding-bottom: 120px; }
+.b3__haut { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; margin-bottom: 36px; }
+.b3__ruban { margin: 0; }
+.b3__ruban picture { display: block; }
+.b3__ruban img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.b3__temp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.b3__temp li { padding: 16px 14px 0 0; }
+.b3__temp b { display: block; font: 800 clamp(20px, 2.2vw, 30px)/1 var(--h); letter-spacing: -.03em; white-space: nowrap; }
+.b3__temp span { display: block; margin-top: 8px; color: var(--mut); font-size: 15px; line-height: 1.35; }
 
 /* les petits projets : une simple liste */
 .aussi h3 { font-size: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
@@ -376,12 +387,12 @@ legend.pf__l { margin-bottom: 10px; }
 
 /* ---------- écrans peu hauts (portable 1266 x 602) : le haut de page tient sans défiler ---------- */
 @media (max-height: 760px) and (min-width: 901px) {
-  .hero { padding: 86px 0 40px; }
+  .hero { padding: 86px 0 24px; }
   .hero h1 { font-size: min(8.6cqw, 60px); }
   .lead { margin-top: 14px; font-size: 17px; }
   .btns { margin-top: 20px; }
   .facts { margin-top: 18px; }
-  .machine { width: min(100%, calc((100vh - 120px) * 2000 / 1872)); }
+  .machine { width: min(100%, calc((100vh - 180px) * 2000 / 1872)); }
 }
 
 /* ---------- tablettes ---------- */
@@ -413,10 +424,10 @@ legend.pf__l { margin-bottom: 10px; }
 
   .a1 { padding-bottom: 96px; }
   .a1__in { grid-template-columns: 1fr; gap: 0; }
-  .a1 .pj__txt { order: 2; max-width: none; margin-top: 30px; }
-  .a1__vis { order: 1; margin-right: calc((100vw - 100%) / -2); }
-  .a1__tel { left: auto; right: 34px; bottom: auto; top: calc((100vw - 16px) * .625 - 140px); width: 30%; border-radius: 18px; border-width: 4px; }
-  .a1__geste { position: static; max-width: 52%; min-height: 96px; margin-top: 12px; }
+  .a1 .pj__txt { max-width: none; margin-bottom: 28px; }
+  .a1__vis { margin-right: calc((100vw - 100%) / -2); }
+  .a1__tel { left: auto; right: 34px; bottom: auto; top: calc((100vw - 16px) * .625 - 140px); width: min(30vw - 5px, 170px); border-radius: 18px; border-width: 4px; }
+  .a1__geste { position: static; max-width: 52%; min-height: calc(min(30vw - 5px, 170px) * 2.164 - 142px); margin-top: 12px; }
 
   .a2 { padding-bottom: 80px; }
   .a2__haut { grid-template-columns: 1fr; gap: 6px; margin-bottom: 28px; }
@@ -450,6 +461,8 @@ legend.pf__l { margin-bottom: 10px; }
   .b2__in { grid-template-columns: 1fr; gap: 28px; }
   .b2__tels { gap: 14px; }
   .b2__tels .tel { width: 46%; border-radius: 18px; border-width: 4px; }
+  .b3 { padding-bottom: 80px; }
+  .b3__haut { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
 
   .aussi li { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
   .aussi li img { width: 72px; height: 54px; }
@@ -484,6 +497,10 @@ legend.pf__l { margin-bottom: 10px; }
   .pform { padding: 22px 16px 24px; }
   .pf-row { grid-template-columns: 1fr; }
   .pf-send { justify-self: stretch; }
+  .b3__temp { column-gap: 8px; }
+  .b3__temp li { padding: 12px 0 0; }
+  .b3__temp b { font-size: 13px; }
+  .b3__temp span { margin-top: 5px; font-size: 12px; }
   .lightbox { width: 100vw; height: 100dvh; border-radius: 0; }
   .lightbox.is-video { height: auto; max-height: 100dvh; }
   .lightbox.is-video.is-tall { width: 100vw; height: 100dvh; aspect-ratio: auto; }
@@ -491,6 +508,9 @@ legend.pf__l { margin-bottom: 10px; }
 
 /* ---------- petits téléphones (320 px) : le logo, FR · EN et « Contact » tiennent sur une ligne ---------- */
 @media (max-width: 360px) {
+  .b3__temp { column-gap: 6px; }
+  .b3__temp b { font-size: 11.5px; letter-spacing: -.04em; }
+  .b3__temp span { font-size: 11px; }
   .nav__in { gap: 10px; }
   .logo { font-size: 18px; }
   .nav .btn--sm { padding: 10px 12px; }
