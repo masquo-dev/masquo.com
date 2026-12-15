@@ -83,7 +83,8 @@ button { font: inherit; color: inherit; }
 .m-b1, .m-b2 { top: 50.7%; height: 46.9%; }
 .m-a1, .m-b1 { left: 3.2%; width: 31.4%; }
 .m-a2, .m-b2 { left: 34.9%; width: 30.5%; }
-.m-a3 { left: 65.7%; width: 32.4%; }
+.m-a3, .m-b3 { left: 65.7%; width: 32.4%; }
+.m-b3 { top: 50.7%; height: 46.9%; }
 
 /* entrée du haut de page */
 .js .hero__txt > *, .js .machine { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }

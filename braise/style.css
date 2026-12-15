@@ -1,0 +1,207 @@
+/* BRAISE · torréfacteur imaginaire, site concept par Masquo */
+/* Toute la page prend la couleur du grain : vert vif → lime → ambre → orange → rouge braise → expresso. */
+:root { --fond: #2FBF5A; --texte: #0C1A0A; --doux: rgba(12,26,10,.72); --expresso: #140805; --flamme: #FF4A1C; --blanc: #FFFFFF; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--expresso); }
+body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: var(--blanc); background: var(--expresso); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+
+/* ------------------------------------------------------------ en-tête */
+header.haut { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 44px; color: var(--texte); transition: color .35s, background-color .35s; pointer-events: none; }
+.apres header.haut { background: var(--expresso); color: var(--blanc); pointer-events: auto; }
+header.haut > * { pointer-events: auto; }
+.sombre header.haut { color: var(--blanc); }
+.logo { font-weight: 800; font-size: 40px; letter-spacing: -.04em; text-decoration: none; }
+nav { display: flex; gap: 34px; align-items: center; font-weight: 700; font-size: 19px; }
+nav a { text-decoration: none; }
+.langues { white-space: nowrap; }
+.langues button { background: none; border: 0; color: inherit; font-weight: 700; font-size: 19px; opacity: .45; padding: 0 2px; }
+.langues button.on { opacity: 1; }
+.panier { position: relative; display: inline-flex; align-items: center; gap: 10px; background: var(--texte); color: var(--fond); border: 0;
+  padding: 11px 14px 11px 18px; border-radius: 999px; font-weight: 800; font-size: 17px; transition: background .35s, color .35s; }
+.sombre .panier, .apres .panier { background: var(--blanc); color: var(--expresso); }
+.panier b { min-width: 24px; height: 24px; border-radius: 12px; background: var(--flamme); color: #fff; font: 700 13px/24px 'Bricolage Grotesque', system-ui, sans-serif; text-align: center; padding: 0 6px; }
+
+/* ------------------------------------------------------------ la scène : la page entière a la couleur du grain */
+.torrefaction { position: relative; height: 520vh; }
+.scene { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--fond); color: var(--texte); transition: color .35s; }
+.sombre .scene { color: var(--blanc); }
+.lueur { position: absolute; right: -10vw; top: 50%; width: 80vw; height: 80vw; transform: translateY(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,.34), rgba(255,255,255,0)); pointer-events: none; }
+.sombre .lueur { background: radial-gradient(closest-side, rgba(255,120,40,.42), rgba(255,90,20,0)); }
+.mot-fond { position: absolute; left: -2vw; bottom: -6vh; font-weight: 800; font-size: 34vw; line-height: .8; letter-spacing: -.07em; opacity: .09;
+  white-space: nowrap; pointer-events: none; }
+canvas#tambour { position: absolute; right: -2vw; top: 50%; transform: translateY(-50%); width: min(64vw, 124vh); aspect-ratio: 1600 / 1392;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%), linear-gradient(to right, transparent 0, #000 9%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 13%), linear-gradient(to right, transparent 0, #000 9%);
+  mask-composite: intersect; filter: drop-shadow(0 40px 60px rgba(0,0,0,.25)); }
+.echelle { position: absolute; left: 44px; top: 19vh; bottom: 19vh; width: 150px; font-weight: 700; font-size: 18px; }
+.echelle .trait { position: absolute; left: 7px; top: 34px; bottom: 34px; width: 4px; border-radius: 2px; background: currentColor; opacity: .25; }
+.echelle .rempli { position: absolute; left: 7px; bottom: 34px; width: 4px; border-radius: 2px; background: currentColor; }
+.echelle .borne { position: absolute; left: 0; font: 500 16px 'Bricolage Grotesque', system-ui, sans-serif; }
+.echelle .borne.haut { top: 0; } .echelle .borne.bas { bottom: 0; }
+.echelle .cran { position: absolute; left: 24px; transform: translateY(-50%); opacity: .5; transition: opacity .3s, transform .3s; }
+.echelle .cran.on { opacity: 1; transform: translateY(-50%) scale(1.15); transform-origin: left center; }
+.echelle .curseur { position: absolute; left: -3px; width: 24px; height: 24px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 0 0 7px rgba(255,255,255,.25); transform: translateY(-50%); }
+.mesure { position: absolute; left: 13vw; top: 50%; transform: translateY(-54%); z-index: 2; }
+.temp { font-weight: 800; font-size: clamp(120px, 17vw, 320px); line-height: .8; letter-spacing: -.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.echelle, .panier b { font-variant-numeric: tabular-nums; }
+.temp small { font-size: .5em; letter-spacing: -.02em; margin-left: .04em; vertical-align: top; }
+.phase { font-weight: 800; font-size: clamp(36px, 4.4vw, 82px); letter-spacing: -.04em; line-height: 1; margin-top: 16px; white-space: nowrap; }
+.phase-sous { font-size: 21px; line-height: 1.4; max-width: 30ch; margin-top: 14px; opacity: .82; }
+.crack .temp { animation: crack .5s cubic-bezier(.2,.8,.3,1); }
+@keyframes crack { 0% { transform: none } 20% { transform: translate(-7px,3px) rotate(-1deg) } 40% { transform: translate(6px,-2px) } 60% { transform: translate(-3px,1px) } 100% { transform: none } }
+.aide { position: absolute; left: 44px; bottom: 34px; font: 500 15px/1.6 'Bricolage Grotesque', system-ui, sans-serif; z-index: 2; }
+
+/* le café qui sort du tambour à cette température */
+.achat { position: absolute; right: 44px; bottom: 32px; display: flex; align-items: center; gap: 18px; z-index: 3; }
+.produit { display: flex; align-items: center; gap: 14px; }
+.produit img { width: 70px; height: 70px; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.3)); transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+.produit img.saute { transform: translateY(-8px) rotate(-6deg) scale(1.08); }
+.produit b { display: block; font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+.produit span { display: block; font-size: 16px; opacity: .82; margin-top: 2px; }
+.gros-bouton { position: relative; overflow: hidden; background: var(--texte); color: var(--fond); border: 0; border-radius: 999px; padding: 22px 36px; font-weight: 800; font-size: 21px;
+  letter-spacing: -.01em; transition: transform .2s, background .35s, color .35s; white-space: nowrap; }
+.sombre .gros-bouton { background: var(--blanc); color: var(--expresso); }
+.gros-bouton:hover { transform: translateY(-3px); }
+.gros-bouton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-100%); animation: reflet 3.2s ease-in-out infinite; }
+@keyframes reflet { 60%, 100% { transform: translateX(100%); } }
+
+/* ------------------------------------------------------------ fiche du café (sombre, le sachet en grand) */
+.fiche { position: absolute; right: 44px; bottom: 120px; width: 620px; z-index: 6; display: grid; grid-template-columns: 210px 1fr; gap: 24px;
+  background: var(--expresso); color: var(--blanc); padding: 26px 28px 26px 18px; border-radius: 30px;
+  box-shadow: 0 40px 100px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,120,60,.35);
+  transform: translateY(30px) scale(.96); opacity: 0; pointer-events: none; transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .3s; }
+.fiche.ouverte { transform: none; opacity: 1; pointer-events: auto; }
+.fiche .sachet { width: 210px; height: 250px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(0,0,0,.55)); transform: rotate(-4deg); }
+.fiche .deg { font: 500 15px 'Bricolage Grotesque', system-ui, sans-serif; color: var(--flamme); }
+.fiche h3 { font-weight: 800; font-size: 46px; letter-spacing: -.045em; line-height: .95; margin: 6px 0 10px; }
+.fiche p { font-size: 17px; line-height: 1.45; opacity: .82; }
+.moutures { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.moutures button { flex: 1 1 auto; white-space: nowrap; background: transparent; color: var(--blanc); border: 2px solid rgba(255,255,255,.35); border-radius: 999px; padding: 12px 6px; font-weight: 700; font-size: 15px; transition: all .2s; }
+.moutures button.on { background: var(--blanc); color: var(--expresso); border-color: var(--blanc); }
+.fiche .ligne { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 14px; }
+.fiche .prix { font-weight: 800; font-size: 30px; letter-spacing: -.03em; }
+.bouton-flamme { background: linear-gradient(100deg, #FF7A1A, #FF3A1F 55%, #E01E5A); color: #fff; border: 0; border-radius: 999px; padding: 18px 26px; font-weight: 800; font-size: 18px;
+  box-shadow: 0 14px 34px -10px rgba(255,70,30,.8); transition: transform .2s; }
+.bouton-flamme:hover { transform: translateY(-2px); }
+.fiche .fermer { position: absolute; right: 12px; top: 8px; background: none; border: 0; color: #fff; font-size: 28px; opacity: .6; }
+
+/* ------------------------------------------------------------ l'atelier */
+.atelier { background: var(--expresso); color: var(--blanc); padding: 120px 44px 110px; position: relative; overflow: hidden; }
+.atelier h2 { position: relative; font-weight: 800; font-size: clamp(56px, 8vw, 150px); letter-spacing: -.055em; line-height: .9; }
+.atelier h2 em { font-style: normal; color: var(--flamme); }
+.atelier p { position: relative; margin-top: 54px; max-width: 44ch; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.5; opacity: .88; }
+
+/* ------------------------------------------------------------ nos cafés : une bande de couleur par café, le sachet en grand */
+.cafes h2 { background: var(--expresso); padding: 110px 44px 40px; font-weight: 800; font-size: clamp(56px, 8vw, 150px); letter-spacing: -.055em; line-height: .9; }
+.bande { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; min-height: 80vh; padding: 40px 6vw; overflow: hidden; color: var(--blanc); }
+.bande:nth-child(odd) { direction: rtl; } .bande > * { direction: ltr; }
+.bande .grand-sachet { width: min(520px, 90%); justify-self: center; filter: drop-shadow(0 50px 60px rgba(0,0,0,.45)); }
+.bande .nom { font-weight: 800; font-size: clamp(64px, 9vw, 170px); letter-spacing: -.06em; line-height: .85; }
+.bande .deg { font: 500 17px 'Bricolage Grotesque', system-ui, sans-serif; margin-top: 18px; opacity: .85; }
+.bande .notes { font-size: 26px; font-weight: 700; margin-top: 10px; }
+.bande > div { min-width: 0; }
+.bande .ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 34px; }
+.bande .prix { font-weight: 800; font-size: 44px; letter-spacing: -.03em; white-space: nowrap; }
+.bande .ajout { background: var(--blanc); color: var(--expresso); border: 0; border-radius: 999px; padding: 20px 32px; font-weight: 800; font-size: 19px; transition: transform .2s; white-space: nowrap; }
+.bande .ajout:hover { transform: translateY(-3px); }
+.bande-eth { background: linear-gradient(135deg, #FFB13B, #FF7A1A); color: #2A1200; } .bande-eth .ajout { background: #2A1200; color: #FFD9A0; }
+.bande-col { background: linear-gradient(135deg, #FF5A2A, #C81E1E); }
+.bande-bre { background: linear-gradient(135deg, #5A1A0E, #1E0804); }
+.bande-vert { background: linear-gradient(135deg, #3CD06A, #128A3A); color: #062A12; } .bande-vert .ajout { background: #062A12; color: #C8F5D2; }
+footer { background: var(--expresso); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; padding: 40px 44px 46px; font: 500 15px/1.6 'Bricolage Grotesque', system-ui, sans-serif; opacity: .9; }
+
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+footer .priv { flex-basis: 100%; font-size: 13px; opacity: .62; }
+
+/* ------------------------------------------------------------ panier (tiroir sombre et vivant) */
+.voile-panier { position: fixed; inset: 0; z-index: 40; background: rgba(10,4,2,.66); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.voile-panier.on { opacity: 1; pointer-events: auto; }
+.tiroir { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); color: var(--blanc);
+  background: radial-gradient(120% 60% at 100% 110%, rgba(255,74,28,.45), rgba(255,74,28,0) 60%), var(--expresso);
+  transform: translateX(104%); transition: transform .55s cubic-bezier(.2,.9,.25,1); display: flex; flex-direction: column; }
+.tiroir.on { transform: none; }
+.tiroir .tete { padding: 30px 30px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+.tiroir h2 { font-weight: 800; font-size: 54px; letter-spacing: -.05em; line-height: .9; }
+.tiroir .x { position: relative; z-index: 2; background: rgba(255,255,255,.1); border: 0; color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 26px; line-height: 1; }
+.livraison { padding: 14px 30px 22px; font-size: 17px; }
+.livraison b { color: #FFB13B; }
+.livraison .barre { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
+.livraison .barre i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, #FFB13B, #FF4A1C, #E01E5A);
+  transition: width .6s cubic-bezier(.2,.9,.25,1); }
+.lignes { flex: 1; overflow: auto; padding: 0 30px; }
+.ligne-p { display: grid; grid-template-columns: 96px 1fr auto; gap: 18px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.1); align-items: center; }
+.ligne-p img { width: 96px; height: 110px; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(0,0,0,.5)); }
+.ligne-p .nom { font-weight: 800; font-size: 25px; letter-spacing: -.03em; }
+.ligne-p .det { font: 500 13px 'Bricolage Grotesque', system-ui, sans-serif; opacity: .65; margin-top: 4px; }
+.ligne-p .mini-moutures { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.ligne-p .mini-moutures button { background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 13px; white-space: nowrap; transition: background .2s, color .2s; }
+.ligne-p .mini-moutures button.on { background: #fff; color: var(--expresso); }
+.qte { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.qte .pas { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.qte button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: #fff; font-size: 20px; line-height: 1; transition: background .2s, color .2s; }
+.qte button:hover { background: #fff; color: var(--expresso); }
+.qte span { min-width: 1.8ch; text-align: center; font-weight: 800; font-size: 19px; }
+.qte .prix-l { font-weight: 800; font-size: 19px; }
+.vide { padding: 40px 0; font-size: 20px; opacity: .75; }
+.bas-panier { padding: 20px 30px 28px; }
+.bas-panier .l { display: flex; justify-content: space-between; font-size: 17px; padding: 3px 0; opacity: .85; }
+.bas-panier .l.total { opacity: 1; font-weight: 800; font-size: 40px; letter-spacing: -.04em; padding-top: 12px; align-items: baseline; }
+.bas-panier .l.total span:first-child { font-size: 22px; letter-spacing: 0; }
+.express { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.express button { background: #fff; color: #000; border: 0; border-radius: 999px; padding: 16px 10px; font-weight: 800; font-size: 17px; transition: transform .2s; }
+.express button:hover { transform: translateY(-2px); }
+.carte { width: 100%; margin-top: 10px; }
+.bas-panier .note { font: 500 12px/1.5 'Bricolage Grotesque', system-ui, sans-serif; opacity: .55; margin-top: 12px; text-align: center; }
+.merci { position: absolute; inset: 0; background: linear-gradient(160deg, #FF7A1A, #FF3A1F 50%, #E01E5A); display: none; flex-direction: column; justify-content: center; padding: 40px 36px; }
+.merci.on { display: flex; }
+.merci h3 { font-weight: 800; font-size: 64px; letter-spacing: -.05em; line-height: .9; }
+.merci p { font-size: 19px; line-height: 1.5; margin-top: 18px; }
+
+/* ------------------------------------------------------------ téléphone */
+@media (max-width: 760px) {
+  .moutures button { padding: 10px 12px; font-size: 13px; }
+  .ligne-p { grid-template-columns: 74px 1fr; gap: 12px 16px; } .ligne-p img { width: 74px; height: 96px; grid-row: span 2; align-self: start; }
+  .ligne-p .qte { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; }
+  header.haut { padding: 16px 18px; } .logo { font-size: 30px; } nav { gap: 14px; font-size: 15px; } nav .lien { display: none; }
+  .panier { padding: 9px 12px; font-size: 15px; }
+  canvas#tambour { right: auto; left: 54%; top: auto; bottom: 8vh; transform: translateX(-50%); width: 134vw; }
+  .lueur { top: 70%; width: 140vw; height: 140vw; }
+  .echelle { display: none; } .mot-fond { font-size: 52vw; bottom: 30vh; }
+  .mesure { left: 20px; top: 98px; transform: none; }
+  .temp { font-size: 31vw; } .phase { font-size: 9vw; margin-top: 10px; } .phase-sous { font-size: 15px; max-width: 34ch; }
+  .aide { left: 20px; bottom: auto; top: 60px; font-size: 11px; line-height: 1.3; }
+  .achat { right: 14px; left: 14px; bottom: 14px; justify-content: space-between; gap: 8px; }
+  .produit { min-width: 0; gap: 10px; } .produit img { width: 46px; height: 52px; flex: none; }
+  .produit b { font-size: 14px; line-height: 1.25; } .produit span { display: none; }
+  .gros-bouton { flex: none; padding: 15px 16px; font-size: 15px; }
+  .fiche { left: 12px; right: 12px; width: auto; bottom: 92px; grid-template-columns: 110px 1fr; padding: 18px 16px 18px 10px; gap: 12px; }
+  .fiche .sachet { width: 110px; height: 150px; } .fiche h3 { font-size: 32px; } .fiche p { font-size: 14px; }
+  .moutures button { font-size: 13px; padding: 10px 2px; } .fiche .prix { font-size: 22px; white-space: nowrap; } .bouton-flamme { padding: 14px 14px; font-size: 15px; white-space: nowrap; }
+  .fiche .deg { padding-right: 28px; } .fiche .ligne { flex-wrap: wrap; gap: 10px; }
+  .tiroir h2 { font-size: 40px; } .tiroir .tete { padding: 22px 20px 8px; } .livraison, .bas-panier { padding-left: 20px; padding-right: 20px; } .lignes { padding: 0 20px; }
+  .atelier h2, .cafes h2 { font-size: min(56px, 12.5vw); }
+  .atelier { padding: 80px 20px 70px; } .atelier .faits { grid-template-columns: 1fr; }
+  .cafes h2 { padding: 80px 20px 30px; }
+  .bande, .bande:nth-child(odd) { grid-template-columns: 1fr; direction: ltr; min-height: auto; padding: 50px 20px 60px; gap: 10px; }
+  .bande .grand-sachet { width: 70%; }
+  .bande .ligne { gap: 14px; margin-top: 26px; } .bande .prix { font-size: 34px; white-space: nowrap; }
+  .bande .ajout { white-space: nowrap; padding: 16px 22px; font-size: 16px; }
+  .atelier p { margin-top: 36px; }
+  footer { flex-direction: column; padding: 30px 20px 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .crack .temp, .gros-bouton::after { animation: none; } }
+@media (max-width: 380px) {
+  header.haut { padding: 14px 14px; } .logo { font-size: 25px; } nav { gap: 10px; } .panier { padding: 8px 10px 8px 12px; gap: 7px; }
+  .fiche { grid-template-columns: 84px 1fr; } .fiche .sachet { width: 84px; height: 120px; }
+}
+/* écran peu haut : tout le panier défile (sinon la ligne du café était coupée) */
+@media (max-height: 700px) {
+  .tiroir { overflow-y: auto; } .lignes { flex: none; overflow: visible; }
+  .bas-panier .l.total { font-size: 32px; } .tiroir h2 { font-size: 36px; }
+}
