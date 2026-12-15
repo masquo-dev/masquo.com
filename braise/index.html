@@ -10,9 +10,9 @@
 <meta name="description" content="BRAISE, torréfacteur imaginaire : faites défiler la page et le café se torréfie sous vos yeux. Site concept par Masquo.">
 <meta name="theme-color" content="#2FBF5A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2710%27 ry=%2713%27 fill=%27%23FF4A1C%27/%3E%3Cpath d=%27M16 4c-4 6 4 18 0 24%27 stroke=%27%23140805%27 stroke-width=%272.4%27 fill=%27none%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/polices.css?v=20261215a">
-<link rel="stylesheet" href="style.css?v=20261215a">
-<script src="main.js?v=20261215a" defer></script>
+<link rel="stylesheet" href="fonts/polices.css?v=20261215c">
+<link rel="stylesheet" href="style.css?v=20261215c">
+<script src="main.js?v=20261215c" defer></script>
 <script src="/m.js?v=2" defer></script>
 </head>
 <body>
@@ -32,14 +32,14 @@
     <div class="lueur"></div>
     <canvas id="tambour" width="1600" height="1392" aria-label="Tambour de torréfaction en coupe, grains de café qui roulent"></canvas>
     <div class="echelle" aria-hidden="true">
-      <div class="borne haut">230 °C</div>
+      <div class="borne haut">230 °C</div>
       <div class="trait"></div><div class="rempli" id="rempli"></div>
       <div class="cran" data-t="224" data-en="Dark">Foncé</div>
       <div class="cran" data-t="211" data-en="Medium">Moyen</div>
       <div class="cran" data-t="199" data-en="Light">Blond</div>
       <div class="cran" data-t="25" data-en="Green">Vert</div>
       <div class="curseur" id="curseur"></div>
-      <div class="borne bas">20 °C</div>
+      <div class="borne bas">20 °C</div>
     </div>
     <div class="mesure" id="mesure">
       <div class="temp" id="temp">20<small>°C</small></div>
@@ -48,11 +48,11 @@
     </div>
     <div class="aide"><span data-en="Scroll to roast ↓">Faites défiler pour torréfier ↓</span><br>Concept · Masquo</div>
     <div class="achat">
-      <div class="produit"><img id="sacMini" src="media/sachets/vert.webp" alt=""><div><b id="prodNom">Grain vert · 1 kg · 14,00 €</b><span id="notes">Herbacé · céréale crue</span></div></div>
+      <div class="produit"><img id="sacMini" src="media/sachets/vert.webp" alt=""><div><b id="prodNom">Grain vert · 1 kg · 14,00 €</b><span id="notes">Herbacé · céréale crue</span></div></div>
       <button class="gros-bouton" id="sortir" data-en="Drop the beans">Sortir les grains</button>
     </div>
     <div class="fiche" id="fiche" role="dialog" aria-live="polite">
-      <button class="fermer" id="fermer" aria-label="Fermer">×</button>
+      <button class="fermer" id="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <img class="sachet" id="ficheSac" src="media/sachets/col.webp" alt="">
       <div>
         <div class="deg" id="ficheDeg"></div>
@@ -73,33 +73,33 @@
 <section class="cafes" id="cafes">
   <h2 data-en="Three roasts,<br>one drum.">Trois torréfactions,<br>un seul tambour.</h2>
   <div class="bande bande-eth"><img class="grand-sachet" src="media/sachets/eth.webp" alt="">
-    <div><div class="nom" data-en="Ethiopia">Éthiopie</div><div class="deg" data-en="Light · 199 °C · washed, Yirgacheffe">Blond · 199 °C · lavé, Yirgacheffe</div>
+    <div><div class="nom" data-en="Ethiopia">Éthiopie</div><div class="deg" data-en="Light · 199 °C · washed, Yirgacheffe">Blond · 199 °C · lavé, Yirgacheffe</div>
       <div class="notes" data-en="Citrus, white flowers, tea">Agrumes, fleur blanche, thé</div>
-      <div class="ligne"><span class="prix" data-en="€13.90">13,90 €</span><button class="ajout" data-cafe="eth" data-en="Add to bag">Ajouter au panier</button></div></div></div>
+      <div class="ligne"><span class="prix" data-en="€13.90">13,90 €</span><button class="ajout" data-cafe="eth" data-en="Add to bag">Ajouter au panier</button></div></div></div>
   <div class="bande bande-col"><img class="grand-sachet" src="media/sachets/col.webp" alt="">
-    <div><div class="nom" data-en="Colombia">Colombie</div><div class="deg" data-en="Medium · 211 °C · Huila, smallholder farms">Moyen · 211 °C · Huila, petites fermes</div>
+    <div><div class="nom" data-en="Colombia">Colombie</div><div class="deg" data-en="Medium · 211 °C · Huila, smallholder farms">Moyen · 211 °C · Huila, petites fermes</div>
       <div class="notes" data-en="Caramel, hazelnut, cocoa">Caramel, noisette, cacao</div>
-      <div class="ligne"><span class="prix" data-en="€11.90">11,90 €</span><button class="ajout" data-cafe="col" data-en="Add to bag">Ajouter au panier</button></div></div></div>
+      <div class="ligne"><span class="prix" data-en="€11.90">11,90 €</span><button class="ajout" data-cafe="col" data-en="Add to bag">Ajouter au panier</button></div></div></div>
   <div class="bande bande-bre"><img class="grand-sachet" src="media/sachets/bre.webp" alt="">
-    <div><div class="nom" data-en="Brazil">Brésil</div><div class="deg" data-en="Dark · 224 °C · natural, Cerrado Mineiro">Foncé · 224 °C · nature, Cerrado Mineiro</div>
+    <div><div class="nom" data-en="Brazil">Brésil</div><div class="deg" data-en="Dark · 224 °C · natural, Cerrado Mineiro">Foncé · 224 °C · nature, Cerrado Mineiro</div>
       <div class="notes" data-en="Dark chocolate, spices, wood">Chocolat noir, épices, bois</div>
-      <div class="ligne"><span class="prix" data-en="€10.50">10,50 €</span><button class="ajout" data-cafe="bre" data-en="Add to bag">Ajouter au panier</button></div></div></div>
+      <div class="ligne"><span class="prix" data-en="€10.50">10,50 €</span><button class="ajout" data-cafe="bre" data-en="Add to bag">Ajouter au panier</button></div></div></div>
   <div class="bande bande-vert"><img class="grand-sachet" src="media/sachets/vert.webp" alt="">
-    <div><div class="nom" data-en="Green beans">Grain vert</div><div class="deg" data-en="Unroasted · 1 kg · from the same farms">Non torréfié · 1 kg · des mêmes fermes</div>
+    <div><div class="nom" data-en="Green beans">Grain vert</div><div class="deg" data-en="Unroasted · 1 kg · from the same farms">Non torréfié · 1 kg · des mêmes fermes</div>
       <div class="notes" data-en="To roast at home, in a pan or in the oven">À torréfier chez vous, à la poêle ou au four</div>
-      <div class="ligne"><span class="prix" data-en="€14.00">14,00 €</span><button class="ajout" data-cafe="vert" data-en="Add to bag">Ajouter au panier</button></div></div></div>
+      <div class="ligne"><span class="prix" data-en="€14.00">14,00 €</span><button class="ajout" data-cafe="vert" data-en="Add to bag">Ajouter au panier</button></div></div></div>
 </section>
-<footer><span data-en='BRAISE is an imaginary roastery · concept site by <a href="https://masquo.com">Masquo</a> · bag images created with AI'>BRAISE est un torréfacteur imaginaire · site concept par <a href="https://masquo.com">Masquo</a> · images des sachets créées par IA</span><span data-en="250 g bags · roasted in small batches">Sachets de 250 g · torréfiés par petits lots</span><span class="priv" data-en="IP address, approximate location (country, region, city), internet provider, page visited, source, browser and language are kept for 30 days, for security and statistics.">Adresse IP, lieu approximatif (pays, région, ville), opérateur, page visitée, provenance, navigateur et langue enregistrés 30 jours, pour la sécurité et les statistiques.</span></footer>
+<footer><span data-en='BRAISE is an imaginary roastery · concept site by <a href="https://masquo.com">Masquo</a> · bag images created with AI'>BRAISE est un torréfacteur imaginaire · site concept par <a href="https://masquo.com">Masquo</a> · images des sachets créées par IA</span><span data-en="250 g bags · roasted in small batches">Sachets de 250 g · torréfiés par petits lots</span><span class="priv" data-en="IP address, approximate location (country, region, city), internet provider, page visited, source, browser and language are kept for 30 days, for security and statistics.">Adresse IP, lieu approximatif (pays, région, ville), opérateur, page visitée, provenance, navigateur et langue enregistrés 30 jours, pour la sécurité et les statistiques.</span></footer>
 
 <div class="voile-panier" id="voilePanier"></div>
 <aside class="tiroir" id="tiroir" aria-label="Panier" aria-hidden="true">
-  <div class="tete"><h2 data-en="Your bag">Votre panier</h2><button class="x" id="fermerPanier" aria-label="Fermer">×</button></div>
+  <div class="tete"><h2 data-en="Your bag">Votre panier</h2><button class="x" id="fermerPanier" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="livraison" id="livraison"></div>
   <div class="lignes" id="lignes"></div>
   <div class="bas-panier">
-    <div class="l"><span data-en="Subtotal">Sous-total</span><span id="sousTotal">0,00 €</span></div>
+    <div class="l"><span data-en="Subtotal">Sous-total</span><span id="sousTotal">0,00 €</span></div>
     <div class="l"><span data-en="Shipping (Colissimo, 48 h)">Livraison (Colissimo, 48 h)</span><span id="port">—</span></div>
-    <div class="l total"><span>Total</span><span id="total">0,00 €</span></div>
+    <div class="l total"><span>Total</span><span id="total">0,00 €</span></div>
     <div class="express"><button class="payer">Google&nbsp;Pay</button><button class="payer">Apple&nbsp;Pay</button></div>
     <button class="bouton-flamme carte payer" data-en="Pay by card">Payer par carte</button>
     <div class="note" data-en="Demo shop, nothing is charged.">Boutique de démonstration, rien n’est débité.</div>

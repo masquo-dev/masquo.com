@@ -26,10 +26,10 @@ const T = {
       bre: ['Brazil · dark', 'Taken to second crack, for a full-bodied coffee with notes of dark chocolate and spices.'] } },
 };
 const CAFES = {
-  eth: { fr: 'Éthiopie', en: 'Ethiopia', deg: { fr: 'Blond · 250 g', en: 'Light · 250 g' }, prix: 13.90, sac: 'media/sachets/eth.webp' },
-  col: { fr: 'Colombie', en: 'Colombia', deg: { fr: 'Moyen · 250 g', en: 'Medium · 250 g' }, prix: 11.90, sac: 'media/sachets/col.webp' },
-  bre: { fr: 'Brésil', en: 'Brazil', deg: { fr: 'Foncé · 250 g', en: 'Dark · 250 g' }, prix: 10.50, sac: 'media/sachets/bre.webp' },
-  vert: { fr: 'Grain vert', en: 'Green beans', deg: { fr: 'À torréfier · 1 kg', en: 'To roast · 1 kg' }, prix: 14.00, sac: 'media/sachets/vert.webp' },
+  eth: { fr: 'Éthiopie', en: 'Ethiopia', deg: { fr: 'Blond · 250 g', en: 'Light · 250 g' }, prix: 13.90, sac: 'media/sachets/eth.webp' },
+  col: { fr: 'Colombie', en: 'Colombia', deg: { fr: 'Moyen · 250 g', en: 'Medium · 250 g' }, prix: 11.90, sac: 'media/sachets/col.webp' },
+  bre: { fr: 'Brésil', en: 'Brazil', deg: { fr: 'Foncé · 250 g', en: 'Dark · 250 g' }, prix: 10.50, sac: 'media/sachets/bre.webp' },
+  vert: { fr: 'Grain vert', en: 'Green beans', deg: { fr: 'À torréfier · 1 kg', en: 'To roast · 1 kg' }, prix: 14.00, sac: 'media/sachets/vert.webp' },
 };
 const eur = (n) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -107,7 +107,7 @@ function ouvrirFiche() {
   const [nom, texte] = T[lang].fiches[ficheCafe], c = CAFES[ficheCafe];
   const roti = { eth: 199, col: 211, bre: 224 }[ficheCafe];          // la température imprimée sur le sachet
   $('#ficheDeg').textContent = roti
-    ? (lang === 'en' ? `Roasted at ${roti} °C · ${c.deg[lang]}` : `Torréfié à ${roti} °C · ${c.deg[lang]}`)
+    ? (lang === 'en' ? `Roasted at ${roti} °C · ${c.deg[lang]}` : `Torréfié à ${roti} °C · ${c.deg[lang]}`)
     : (lang === 'en' ? `Unroasted · ${c.deg[lang]}` : `Non torréfié · ${c.deg[lang]}`);
   $('#ficheNom').textContent = nom; $('#ficheTexte').textContent = texte; $('#fichePrix').textContent = eur(c.prix);
   $('#ficheSac').src = c.sac; $('#ajouter').textContent = T[lang].ajouter; moutures();

@@ -89,7 +89,7 @@ canvas#tambour { position: absolute; right: -2vw; top: 50%; transform: translate
 .bouton-flamme { background: linear-gradient(100deg, #FF7A1A, #FF3A1F 55%, #E01E5A); color: #fff; border: 0; border-radius: 999px; padding: 18px 26px; font-weight: 800; font-size: 18px;
   box-shadow: 0 14px 34px -10px rgba(255,70,30,.8); transition: transform .2s; }
 .bouton-flamme:hover { transform: translateY(-2px); }
-.fiche .fermer { position: absolute; right: 12px; top: 8px; background: none; border: 0; color: #fff; font-size: 28px; opacity: .6; }
+.fiche .fermer { position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; background: none; border: 0; color: #fff; opacity: .6; }
 
 /* ------------------------------------------------------------ l'atelier */
 .atelier { background: var(--expresso); color: var(--blanc); padding: 120px 44px 110px; position: relative; overflow: hidden; }
@@ -128,7 +128,9 @@ footer .priv { flex-basis: 100%; font-size: 13px; opacity: .62; }
 .tiroir.on { transform: none; }
 .tiroir .tete { padding: 30px 30px 10px; display: flex; justify-content: space-between; align-items: baseline; }
 .tiroir h2 { font-weight: 800; font-size: 54px; letter-spacing: -.05em; line-height: .9; }
-.tiroir .x { position: relative; z-index: 2; background: rgba(255,255,255,.1); border: 0; color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 26px; line-height: 1; }
+.tiroir .x { position: relative; z-index: 2; background: rgba(255,255,255,.1); border: 0; color: #fff; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
+/* croix dessinées : le caractère « × » de la police ne tombe pas au centre du bouton */
+.fiche .fermer svg, .tiroir .x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .livraison { padding: 14px 30px 22px; font-size: 17px; }
 .livraison b { color: #FFB13B; }
 .livraison .barre { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); margin-top: 12px; overflow: hidden; }
